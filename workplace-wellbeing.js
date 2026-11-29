@@ -8,7 +8,7 @@
 // While it is empty (or not an https:// link) the page shows
 // "Booking link coming soon" instead of a booking button, and the
 // enquiry form keeps working.
-var BOOKINGS_URL = 'https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d74b74b87c50036a3dea71@evolutionmedia.com.au/meetingtype/ohrtcZ_9-keMP1MECMohCA2?bookingcode=d4903b3a-f803-4f13-b0ea-c8c71a99f507&anonymous&ismsaljsauthenabled&ep=mCardFromTile';
+var BOOKINGS_URL = 'https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d74b74b87c50036a3dea71@evolutionmedia.com.au/meetingtype/ohrtcZ_9-keMP1MECMohCA2?anonymous&ismsaljsauthenabled&ep=mCardFromTile';
 // =============================================================
 
 (function () {
