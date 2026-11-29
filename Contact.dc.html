@@ -4,14 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S7WXZLKL2F"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-S7WXZLKL2F');
-</script>
+<!-- Google Analytics 4: Measurement ID, consent defaults and event tracking live in /analytics.js -->
+<script src="/analytics.js"></script>
 <!-- Meta Pixel -->
 <script>
   !function(f,b,e,v,n,t,s)
@@ -344,6 +338,7 @@ class Component extends DCLogic {
           });
           if (res.ok) {
             this.setState({ sending: false, formSubmitted: true });
+            try { if (window.gtag) window.gtag('event', 'generate_lead', { form: 'contact' }); } catch (gaErr) {}
             return;
           }
           let msg = "Your message didn't send. Please try again, or email vstoykov@evolutionmedia.com.au directly.";
