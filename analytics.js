@@ -17,9 +17,10 @@
 //                    sent by newsletter-mailchimp.js, money-dilemmas.js, lead-capture.js
 //   file_download    research and guide downloads: direct PDF clicks (here)
 //                    and emailed free-guide requests (lead-capture.js)
-//   purchase         paid guide thank-you pages, ONLY when Stripe's
-//                    ?session_id=cs_live_... is in the address; once per
-//                    transaction (value + AUD + item)
+//   purchase         sent by guide-delivery.js on the paid guide thank-you
+//                    pages, ONLY after the server-side Stripe check confirms
+//                    the payment; once per transaction (Stripe's amount,
+//                    currency and item). Test payments carry debug_mode.
 //   enquiry_click    enquiry buttons and booking links
 //   email_click      email links (address never sent)
 //
@@ -101,35 +102,6 @@
   if (document.referrer) cfg.page_referrer = clean(document.referrer);
   gtag('config', MEASUREMENT_ID, cfg);
 
-  // ---- Paid guide purchases --------------------------------------------
-  // Stripe Payment Links send buyers to these pages after payment. A purchase
-  // is only counted when Stripe's checkout session ID is in the address
-  // (set each Payment Link's confirmation URL to
-  // ...ThankYou-<Guide>.dc.html?session_id={CHECKOUT_SESSION_ID}), so
-  // visiting or reloading the page can't create or repeat a sale.
-  var GUIDE_PRICE = 19.95, CURRENCY = 'AUD';
-  var PAID_GUIDES = {
-    'thankyou-bankofmumanddad.dc.html': { item_id: 'guide-bank-of-mum-and-dad', item_name: 'The Bank of Mum and Dad' },
-    'thankyou-divorceguide.dc.html':    { item_id: 'guide-divorce-and-money', item_name: 'Divorce & Money' },
-    'thankyou-propertyguide.dc.html':   { item_id: 'guide-property-and-your-financial-future', item_name: 'Property & Your Financial Future' }
-  };
-  (function () {
-    var page = (location.pathname.split('/').pop() || '').toLowerCase();
-    var guide = PAID_GUIDES[page];
-    if (!guide) return;
-    var sid = '';
-    try { sid = new URLSearchParams(location.search).get('session_id') || ''; } catch (e) {}
-    if (!/^cs_live_[A-Za-z0-9]+$/.test(sid)) return; // no session or a Stripe test payment: not a sale
-    var key = 'vs_ga_purchase_' + sid;
-    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
-    gtag('event', 'purchase', {
-      transaction_id: sid,
-      value: GUIDE_PRICE,
-      currency: CURRENCY,
-      items: [{ item_id: guide.item_id, item_name: guide.item_name, item_category: 'Money Dilemmas guide',
-                price: GUIDE_PRICE, quantity: 1 }]
-    });
-  })();
 
   // ---- Enquiry button and email link clicks ----------------------------
   function text(el) {
@@ -166,7 +138,7 @@
     if (!m) return null;
     var file = decodeURIComponent(m[0]);
     var type = u.origin !== location.origin && !/vanessastoykov\.com\.au$/.test(u.hostname) ? 'research_report'
-      : /\/guides\//i.test(u.pathname) ? 'paid_guide' : 'free_guide';
+      : /\/(guide-files|guides)\//i.test(u.pathname) ? 'paid_guide' : 'free_guide';
     return { file_name: file.slice(0, 100), file_extension: m[2].toLowerCase(), content_type: type,
              link_domain: u.hostname, delivery: 'direct' };
   }
