@@ -15,7 +15,9 @@ var BOOKINGS_URL = 'https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d
   // Must match the name of the hidden static form in WorkplaceWellbeing.dc.html,
   // which is what Netlify detects at deploy time.
   var FORM_NAME = 'workplace-wellbeing-enquiry';
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // Confirmation page shown after a successful submission (not in nav or sitemap; noindex).
+  var THANKS_URL = '/WorkplaceWellbeingThanks.dc.html';
+  var EMAIL_RE =/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function bookingUrl() {
     var u = (typeof BOOKINGS_URL === 'string' ? BOOKINGS_URL : '').trim();
@@ -178,11 +180,15 @@ var BOOKINGS_URL = 'https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d
       body: body
     }).then(function (r) {
       if (!r.ok) throw new Error('status ' + r.status);
-      actions().innerHTML = '';
-      var d = bot('<strong>Thanks, ' + esc(data.name.split(' ')[0]) + '.</strong> Your enquiry is with Vanessa’s team, and they’ll be in touch at ' + esc(data.email) + '.');
-      d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true });
-      scrollIntoView(d);
-      try { if (window.gtag) window.gtag('event', 'generate_lead', { form: FORM_NAME }); } catch (e) {}
+      // Submission accepted: send the visitor to the confirmation page
+      // (after giving the analytics event a moment to send).
+      btn.textContent = 'Sent';
+      var gone = false;
+      var go = function () { if (!gone) { gone = true; window.location.href = THANKS_URL; } };
+      try {
+        if (window.gtag) window.gtag('event', 'generate_lead', { form: FORM_NAME, event_callback: go });
+      } catch (e) {}
+      setTimeout(go, 800);
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'Send enquiry';
       status(f, 'Sorry, that didn’t send. Please try again, or use the Contact page.', true);
