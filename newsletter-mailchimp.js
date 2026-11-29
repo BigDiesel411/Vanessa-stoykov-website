@@ -65,6 +65,11 @@
   }
 
   function succeed(panel) {
+    // Google Analytics (analytics.js): once per form, no personal details.
+    if (!panel.hasAttribute('data-vs-nl-tracked')) {
+      panel.setAttribute('data-vs-nl-tracked', '1');
+      try { if (window.gtag) window.gtag('event', 'sign_up', { method: 'newsletter' }); } catch (gaErr) {}
+    }
     var kill = panel.querySelectorAll('form, label, button, [data-vs-nl-error], input:not([name="' + HONEYPOT + '"]):not([name="TOPIC"])');
     Array.prototype.forEach.call(kill, function (n) { n.style.display = 'none'; });
     // the inputs' own wrapper rows collapse too, so nothing leaves a gap

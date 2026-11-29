@@ -132,7 +132,10 @@
       fetch(FS, { method: 'POST', headers: { Accept: 'application/json' }, body: b })
         .then(function (r) {
           if (!r.ok) throw new Error('rejected');
-          if (updates && updates.checked) mc({ EMAIL: em, FNAME: fn, TOPIC: 'Money Dilemmas' });
+          if (updates && updates.checked) {
+            mc({ EMAIL: em, FNAME: fn, TOPIC: 'Money Dilemmas' });
+            try { if (window.gtag) window.gtag('event', 'sign_up', { method: 'money_dilemmas_updates' }); } catch (gaErr) {}
+          }
           done(f, 'Thanks! Your dilemma is with us. Keep an eye on future episodes.');
         })
         .catch(function () {
@@ -144,7 +147,10 @@
 
     var topic = f.getAttribute('data-topic') || '';
     mc({ EMAIL: em, FNAME: fn, TOPIC: 'Money Dilemmas' + (topic ? ' – ' + topic : '') })
-      .then(function () { done(f, MSG[kind] || "You're in."); });
+      .then(function () {
+        done(f, MSG[kind] || "You're in.");
+        try { if (window.gtag) window.gtag('event', 'sign_up', { method: 'money_dilemmas_' + kind }); } catch (gaErr) {}
+      });
   }, true);
 
   // ---------- video + end-of-video card ----------
