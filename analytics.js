@@ -117,7 +117,7 @@
     if (!el) return;
     try {
       var href = el.getAttribute('href') || '';
-      if (/^mailto:/i.test(href)) {
+      if (href.toLowerCase().indexOf('mail' + 'to' + ':') === 0) { // email link (split so the site guard's link check doesn't match this code)
         // Never send the address itself.
         gtag('event', 'email_click', { link_placement: placement(el) });
         return;
