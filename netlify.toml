@@ -27,6 +27,16 @@
   to = "/site.webmanifest"
   status = 200
 
+# Paid guide PDFs are no longer public files. They live in /guide-files/,
+# guarded by the guide-files edge function (Stripe-verified downloads only).
+# Old public addresses go to the Guides page instead, even if an old copy of
+# the PDFs is ever restored at that path (force = true).
+[[redirects]]
+  from = "/assets/money-dilemmas/guides/*"
+  to = "/Guides.dc.html"
+  status = 301
+  force = true
+
 # Same explicit pass-through, for the same reason, for the two files a
 # search engine looks for by convention: neither must ever be swallowed by
 # a catch-all rewrite and served the homepage instead.
