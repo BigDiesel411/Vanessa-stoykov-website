@@ -222,6 +222,17 @@
     document.getElementById('vs-lead-form').style.display = 'none';
     var done = document.getElementById('vs-lead-done');
     done.style.display = 'block';
+
+    // Google Analytics (analytics.js): guide requested by email, plus a
+    // newsletter sign-up if ticked. File name and guide only, never name/email.
+    try {
+      if (window.gtag) {
+        window.gtag('event', 'file_download', {
+          file_name: lead.file || '', content_type: 'free_guide', delivery: 'email', guide_name: lead.guide || ''
+        });
+        if (newsletter) window.gtag('event', 'sign_up', { method: 'guide_form_newsletter_optin' });
+      }
+    } catch (gaErr) {}
   }
 
   function wire() {

@@ -1,15 +1,34 @@
 // analytics.js
 //
-// Google Analytics 4 for vanessastoykov.com.au. Every page loads this ONE
-// file in its <head> (in place of an inline gtag snippet), so the
-// Measurement ID lives here only and a page can never be tagged twice.
+// Google Analytics 4 for vanessastoykov.com.au. Every page's <head> has,
+// in this order:
+//   <script src="/analytics.js"></script>
+//   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CNL2DQHMLZ"></script>
+// The Google tag (gtag.js) is in the published HTML, so Google's tag checks
+// can see it. This file sets consent defaults and the one config command, so
+// a page can't be measured twice, and holds all the events.
+//
+// Events (GA4 names; no personal information is ever sent):
+//   page_view        automatic, from the config below
+//   generate_lead    sent by the form code after the form service confirms:
+//                      form: 'workplace-wellbeing-enquiry' (workplace-wellbeing.js)
+//                      form: 'contact'                     (Contact.dc.html)
+//   sign_up          newsletter / episode-alert subscriptions (method param),
+//                    sent by newsletter-mailchimp.js, money-dilemmas.js, lead-capture.js
+//   file_download    research and guide downloads: direct PDF clicks (here)
+//                    and emailed free-guide requests (lead-capture.js)
+//   purchase         paid guide thank-you pages, ONLY when Stripe's
+//                    ?session_id=cs_live_... is in the address; once per
+//                    transaction (value + AUD + item)
+//   enquiry_click    enquiry buttons and booking links
+//   email_click      email links (address never sent)
 //
 // What it does:
 //   - Consent Mode v2 defaults (denied in the EEA, UK and Switzerland, where
 //     opt-in consent is required and the site has no cookie banner; advertising
 //     storage is also denied for visitors whose browser sends Global Privacy Control)
-//   - Loads the Google tag and sends page views (visitors and traffic
-//     sources are collected automatically by GA4)
+//   - Configures GA4 so page views, visitors and traffic sources are
+//     collected (gtag.js itself is loaded by the static tag in each page)
 //   - Strips personal details (emails, names, phone numbers) from the page
 //     address before anything is sent
 //   - Tracks enquiry button clicks (enquiry_click) and email link clicks
@@ -59,7 +78,7 @@
   // ---- No personal information -----------------------------------------
   // Remove query/hash values that could hold personal details before the
   // address is sent (GA's terms prohibit sending personal information).
-  var PII_KEY = /(e-?mail|name|phone|mobile|tel|address|postcode|zip|dob|birth)/i;
+  var PII_KEY = /(e-?mail|name|phone|mobile|tel|address|postcode|zip|dob|birth|session_id)/i;
   var PII_VAL = /@|%40/;
   function clean(url) {
     try {
@@ -82,10 +101,35 @@
   if (document.referrer) cfg.page_referrer = clean(document.referrer);
   gtag('config', MEASUREMENT_ID, cfg);
 
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
-  (document.head || document.documentElement).appendChild(s);
+  // ---- Paid guide purchases --------------------------------------------
+  // Stripe Payment Links send buyers to these pages after payment. A purchase
+  // is only counted when Stripe's checkout session ID is in the address
+  // (set each Payment Link's confirmation URL to
+  // ...ThankYou-<Guide>.dc.html?session_id={CHECKOUT_SESSION_ID}), so
+  // visiting or reloading the page can't create or repeat a sale.
+  var GUIDE_PRICE = 19.95, CURRENCY = 'AUD';
+  var PAID_GUIDES = {
+    'thankyou-bankofmumanddad.dc.html': { item_id: 'guide-bank-of-mum-and-dad', item_name: 'The Bank of Mum and Dad' },
+    'thankyou-divorceguide.dc.html':    { item_id: 'guide-divorce-and-money', item_name: 'Divorce & Money' },
+    'thankyou-propertyguide.dc.html':   { item_id: 'guide-property-and-your-financial-future', item_name: 'Property & Your Financial Future' }
+  };
+  (function () {
+    var page = (location.pathname.split('/').pop() || '').toLowerCase();
+    var guide = PAID_GUIDES[page];
+    if (!guide) return;
+    var sid = '';
+    try { sid = new URLSearchParams(location.search).get('session_id') || ''; } catch (e) {}
+    if (!/^cs_live_[A-Za-z0-9]+$/.test(sid)) return; // no session or a Stripe test payment: not a sale
+    var key = 'vs_ga_purchase_' + sid;
+    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
+    gtag('event', 'purchase', {
+      transaction_id: sid,
+      value: GUIDE_PRICE,
+      currency: CURRENCY,
+      items: [{ item_id: guide.item_id, item_name: guide.item_name, item_category: 'Money Dilemmas guide',
+                price: GUIDE_PRICE, quantity: 1 }]
+    });
+  })();
 
   // ---- Enquiry button and email link clicks ----------------------------
   function text(el) {
@@ -112,11 +156,32 @@
     return '';
   }
 
+  // Direct document downloads (research reports, paid guide PDFs). Free-guide
+  // buttons are turned into a request form by lead-capture.js (href="#"),
+  // which reports its own file_download, so they can't be counted twice.
+  function downloadInfo(href) {
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return null; }
+    var m = u.pathname.match(/([^\/]+)\.(pdf|docx?|xlsx?|pptx?|zip)$/i);
+    if (!m) return null;
+    var file = decodeURIComponent(m[0]);
+    var type = u.origin !== location.origin && !/vanessastoykov\.com\.au$/.test(u.hostname) ? 'research_report'
+      : /\/guides\//i.test(u.pathname) ? 'paid_guide' : 'free_guide';
+    return { file_name: file.slice(0, 100), file_extension: m[2].toLowerCase(), content_type: type,
+             link_domain: u.hostname, delivery: 'direct' };
+  }
+
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('a[href], button[data-ww-enquire]') : null;
     if (!el) return;
     try {
       var href = el.getAttribute('href') || '';
+      var dl = href && href !== '#' ? downloadInfo(href) : null;
+      if (dl) {
+        dl.link_placement = placement(el);
+        gtag('event', 'file_download', dl);
+        return;
+      }
       if (href.toLowerCase().indexOf('mail' + 'to' + ':') === 0) { // email link (split so the site guard's link check doesn't match this code)
         // Never send the address itself.
         gtag('event', 'email_click', { link_placement: placement(el) });
