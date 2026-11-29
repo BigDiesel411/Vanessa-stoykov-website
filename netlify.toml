@@ -159,6 +159,18 @@
   status = 301
   force = true
 
+# Short shareable link for the workplace financial wellbeing page. A 301
+# (not a 200 rewrite) so the browser lands on the real page path, which is
+# where its Netlify enquiry form posts.
+[[redirects]]
+  from = "/workplace-wellbeing"
+  to = "/WorkplaceWellbeing.dc.html"
+  status = 301
+[[redirects]]
+  from = "/workplace-wellbeing/"
+  to = "/WorkplaceWellbeing.dc.html"
+  status = 301
+
 [[redirects]]
   from = "/careerincome"
   to = "/Topic-CareerIncome.dc.html"
