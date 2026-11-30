@@ -183,6 +183,10 @@ var BOOKINGS_URL = 'https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d
       // Submission accepted: send the visitor to the confirmation page
       // (after giving the analytics event a moment to send).
       btn.textContent = 'Sent';
+      // One-time marker so the thank-you page can report this enquiry as a
+      // Google Ads conversion (see analytics.js). Visiting or reloading the
+      // thank-you page without a real submission never counts.
+      try { sessionStorage.setItem('vs_ww_enquiry_sent', String(Date.now())); } catch (e) {}
       var gone = false;
       var go = function () { if (!gone) { gone = true; window.location.href = THANKS_URL; } };
       try {
