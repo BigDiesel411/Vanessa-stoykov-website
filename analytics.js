@@ -21,10 +21,10 @@
 //                    ?session_id=cs_live_... is in the address; once per
 //                    transaction (value + AUD + item)
 //   enquiry_click    enquiry buttons and booking links
+//   email_click      email links (address never sent)
 //   workplace_enquiry_submitted  (dataLayer event for Google Tag Manager, not GA)
 //                    pushed on WorkplaceWellbeingThanks.dc.html after a real
 //                    submission; the Google Ads conversion trigger in GTM
-//   email_click      email links (address never sent)
 //
 // What it does:
 //   - Consent Mode v2 defaults (denied in the EEA, UK and Switzerland, where
