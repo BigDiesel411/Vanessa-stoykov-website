@@ -104,20 +104,6 @@
   if (document.referrer) cfg.page_referrer = clean(document.referrer);
   gtag('config', MEASUREMENT_ID, cfg);
 
-  // ---- Google Ads conversion: workplace wellbeing enquiry ---------------
-  // On the enquiry thank-you page, tell Google Tag Manager (GTM-WDL7XPBC)
-  // about the enquiry, but only when this browser has just submitted the
-  // form successfully (workplace-wellbeing.js leaves a one-time marker),
-  // so direct visits and reloads are never counted. No personal details.
-  // GTM trigger: Custom Event, event name "workplace_enquiry_submitted".
-  (function () {
-    if (!/\/workplacewellbeingthanks\.dc\.html$/i.test(location.pathname)) return;
-    var sent = null;
-    try { sent = sessionStorage.getItem('vs_ww_enquiry_sent'); sessionStorage.removeItem('vs_ww_enquiry_sent'); } catch (e) {}
-    if (!sent || Date.now() - Number(sent) > 30 * 60 * 1000) return;
-    window.dataLayer.push({ event: 'workplace_enquiry_submitted', form_name: 'workplace-wellbeing-enquiry' });
-  })();
-
   // ---- Paid guide purchases --------------------------------------------
   // Stripe Payment Links send buyers to these pages after payment. A purchase
   // is only counted when Stripe's checkout session ID is in the address
@@ -214,4 +200,17 @@
       }
     } catch (err) {}
   }, true);
+  // ---- Google Ads conversion: workplace wellbeing enquiry ---------------
+  // On the enquiry thank-you page, tell Google Tag Manager (GTM-WDL7XPBC)
+  // about the enquiry, but only when this browser has just submitted the
+  // form successfully (workplace-wellbeing.js leaves a one-time marker),
+  // so direct visits and reloads are never counted. No personal details.
+  // GTM trigger: Custom Event, event name "workplace_enquiry_submitted".
+  (function () {
+    if (!/\/workplacewellbeingthanks\.dc\.html$/i.test(location.pathname)) return;
+    var sent = null;
+    try { sent = sessionStorage.getItem('vs_ww_enquiry_sent'); sessionStorage.removeItem('vs_ww_enquiry_sent'); } catch (e) {}
+    if (!sent || Date.now() - Number(sent) > 30 * 60 * 1000) return;
+    window.dataLayer.push({ event: 'workplace_enquiry_submitted', form_name: 'workplace-wellbeing-enquiry' });
+  })();
 })();
