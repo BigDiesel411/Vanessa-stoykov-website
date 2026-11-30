@@ -22,6 +22,9 @@
 //                    transaction (value + AUD + item)
 //   enquiry_click    enquiry buttons and booking links
 //   email_click      email links (address never sent)
+//   workplace_enquiry_submitted  (dataLayer event for Google Tag Manager, not GA)
+//                    pushed on WorkplaceWellbeingThanks.dc.html after a real
+//                    submission; the Google Ads conversion trigger in GTM
 //
 // What it does:
 //   - Consent Mode v2 defaults (denied in the EEA, UK and Switzerland, where
@@ -197,4 +200,17 @@
       }
     } catch (err) {}
   }, true);
+  // ---- Google Ads conversion: workplace wellbeing enquiry ---------------
+  // On the enquiry thank-you page, tell Google Tag Manager (GTM-WDL7XPBC)
+  // about the enquiry, but only when this browser has just submitted the
+  // form successfully (workplace-wellbeing.js leaves a one-time marker),
+  // so direct visits and reloads are never counted. No personal details.
+  // GTM trigger: Custom Event, event name "workplace_enquiry_submitted".
+  (function () {
+    if (!/\/workplacewellbeingthanks\.dc\.html$/i.test(location.pathname)) return;
+    var sent = null;
+    try { sent = sessionStorage.getItem('vs_ww_enquiry_sent'); sessionStorage.removeItem('vs_ww_enquiry_sent'); } catch (e) {}
+    if (!sent || Date.now() - Number(sent) > 30 * 60 * 1000) return;
+    window.dataLayer.push({ event: 'workplace_enquiry_submitted', form_name: 'workplace-wellbeing-enquiry' });
+  })();
 })();
