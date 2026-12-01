@@ -50,7 +50,7 @@
     '3': {
       title: 'Property & Your Financial Future',
       pages: 16,
-      release: '2026-12-02T09:40:00+11:00',
+      release: '2026-12-01T00:00:00+11:00',
       releaseLabel: 'now',
       link: 'https://buy.stripe.com/14A3cxdDl37X5XjfwW8Ra01'
     }
@@ -78,6 +78,8 @@
       if (override !== null) return override;
       var g = GUIDES[id];
       if (!g || !g.release) return false;
+      // Released guides ('now') stay on whatever the visitor's device clock says.
+      if (g.releaseLabel === 'now') return true;
       var releaseTime = Date.parse(g.release);
       if (isNaN(releaseTime)) return false;
       return Date.now() >= releaseTime;
