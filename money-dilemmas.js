@@ -197,6 +197,15 @@
     var ep = el.getAttribute('data-ep') || '';
     var topic = el.getAttribute('data-topic') || '';
     var frame = '<div data-md-video="1" style="position:relative;aspect-ratio:16/9;background:' + NAVY + ';">';
+    // Not released yet (same schedule as the episode's guide, guide-release.js):
+    // say when it premieres instead of playing it early.
+    var rel = window.GUIDE_RELEASE, g = rel && rel.guides && rel.guides[ep];
+    if (id && g && !rel.isLive(ep)) {
+      modal(frame + '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:#FFF;">' +
+        '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:clamp(26px,4vw,40px);line-height:1;">' + esc(title) + '</div>' +
+        '<div style="font-size:15px;color:#C7D0E4;max-width:380px;line-height:1.6;">Premieres ' + esc(g.releaseLabel) + '.</div></div></div>', { wide: true, dark: true });
+      return;
+    }
     if (!id) {
       modal(frame + '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:#FFF;">' +
         '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:clamp(26px,4vw,40px);line-height:1;">' + esc(title) + '</div>' +
