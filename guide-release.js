@@ -50,8 +50,8 @@
     '3': {
       title: 'Property & Your Financial Future',
       pages: 16,
-      release: '2026-12-02T10:15:00+11:00',
-      releaseLabel: 'Wednesday 2 December 2026 at 10.15am',
+      release: '2026-12-02T09:40:00+11:00',
+      releaseLabel: 'now',
       link: 'https://buy.stripe.com/14A3cxdDl37X5XjfwW8Ra01'
     }
   };
