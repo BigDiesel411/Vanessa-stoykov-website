@@ -1419,5 +1419,19 @@
     "patchedFiles": [],
     "model": "gemini-3-pro-image",
     "generatedAt": "2026-10-29T23:18:10.358Z"
+  },
+  "investing/vale-warren-buffett.html": {
+    "title": "Vale Warren Buffett: the billionaire who showed us what money is really for",
+    "topic": "investing",
+    "flagged": false,
+    "flagReason": null,
+    "heroPath": "assets/generated/investing/vale-warren-buffett-hero.jpg",
+    "thumbPath": "assets/generated/investing/vale-warren-buffett-thumb.jpg",
+    "patchedFiles": [
+      "investing/vale-warren-buffett.html"
+    ],
+    "model": "manual-brand-graphic",
+    "generatedAt": "2026-12-02T04:20:00.000Z",
+    "note": "Original typographic tribute graphic; no photo or likeness of a real person."
   }
 }
