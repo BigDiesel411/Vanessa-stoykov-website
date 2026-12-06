@@ -76,6 +76,7 @@
 <script src="search.js"></script>
 <script src="hash-scroll.js"></script>
 <script src="money-dilemmas.js"></script>
+<script src="guide-delivery.js"></script>
 </helmet>
 <div style="width:100%;background:#FDFCFB;overflow-x:hidden;">
 <header style="width:100%;background:#FFFFFF;border-bottom:1px solid #D7D2CB;">
@@ -141,11 +142,12 @@
     <div style="flex:1 1 420px;min-width:0;">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
         <span style="width:36px;height:3px;background:#FFB81C;"></span>
-        <span style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#001E60;">PAYMENT CONFIRMED</span>
+        <span data-gd-eyebrow="1" style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#001E60;">CONFIRMING YOUR PAYMENT</span>
       </div>
-      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,72px);line-height:0.95;color:#001E60;margin:0 0 18px;">Thank you.<br>Your guide is ready.</h1>
-      <p style="font-size:18px;line-height:1.65;color:#33456f;margin:0 0 32px;max-width:520px;">The Bank of Mum and Dad is yours to keep. Download it now and come back to it whenever you need it.</p>
-      <a class="ty-download" href="assets/money-dilemmas/guides/bank-of-mum-and-dad-guide.pdf" download="The-Bank-of-Mum-and-Dad-Guide.pdf" style="display:inline-block;background:#001E60;color:#FFFFFF;padding:20px 38px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:0.06em;text-decoration:none;">DOWNLOAD YOUR GUIDE (PDF)</a>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,72px);line-height:0.95;color:#001E60;margin:0 0 18px;">Thank you.<span data-gd-ready="1" style="display:none;"><br>Your guide is ready.</span></h1>
+      <p data-gd-status="1" role="status" aria-live="polite" style="font-size:18px;line-height:1.65;color:#33456f;margin:0 0 32px;max-width:520px;">Just a moment while we confirm your payment with Stripe…</p>
+      <p data-gd-ready="1" style="display:none;font-size:18px;line-height:1.65;color:#33456f;margin:0 0 32px;max-width:520px;">The Bank of Mum and Dad is yours to keep. Download it now and come back to it whenever you need it.</p>
+      <div data-gd-ready="1" style="display:none;"><a class="ty-download" href="#" data-gd-download="bank-of-mum-and-dad" style="display:inline-block;background:#001E60;color:#FFFFFF;padding:20px 38px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:0.06em;text-decoration:none;">DOWNLOAD YOUR GUIDE (PDF)</a></div>
       <p style="font-size:14px;line-height:1.6;color:#5a6a8f;margin:20px 0 0;max-width:520px;">A receipt has also been sent to your email. If you have any trouble, <a href="Contact.dc.html" style="color:#001E60;text-decoration:underline;">contact us</a>.</p>
     </div>
 
