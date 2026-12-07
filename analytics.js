@@ -114,7 +114,9 @@
     'thankyou-propertyguide.dc.html':   { item_id: 'guide-property-and-your-financial-future', item_name: 'Property & Your Financial Future' }
   };
   (function () {
-    var page = (location.pathname.split('/').pop() || '').toLowerCase();
+    // Netlify serves these pages at lower-case addresses without ".html"
+    // (/ThankYou-DivorceGuide.dc.html -> /thankyou-divorceguide.dc), so match both.
+    var page = (location.pathname.split('/').pop() || '').toLowerCase().replace(/\.html$/, '') + '.html';
     var guide = PAID_GUIDES[page];
     if (!guide) return;
     var sid = '';
@@ -151,8 +153,8 @@
     try { u = new URL(href, location.href); } catch (e) { return ''; }
     if (u.origin !== location.origin) return '';
     var p = u.pathname.toLowerCase();
-    if (/\/contact\.dc\.html$/.test(p)) return 'contact';
-    if (/\/workplacewellbeing\.dc\.html$|^\/workplace-wellbeing\/?$/.test(p) || u.hash === '#enquiry-guide') return 'workplace_wellbeing';
+    if (/\/contact\.dc(\.html)?$/.test(p)) return 'contact';
+    if (/\/workplacewellbeing\.dc(\.html)?$|^\/workplace-wellbeing\/?$/.test(p) || u.hash === '#enquiry-guide') return 'workplace_wellbeing';
     return '';
   }
 
