@@ -1,6 +1,11 @@
 # Homepage: serve Homepage.dc.html at the site root (rewrite, URL stays "/")
 /    /Homepage.dc.html    200
 
+# Old unlearn-money quiz replaced by the money personality quiz (file kept, redirect forced)
+/UnlearnMoneyQuiz.dc.html    /money-personality.html    301!
+/unlearnmoneyquiz.dc.html    /money-personality.html    301!
+/unlearnmoneyquiz.dc         /money-personality.html    301!
+
 # Second domain and www -> main address
 https://vanessastoykov.com/*        https://vanessastoykov.com.au/:splat    301!
 https://www.vanessastoykov.com/*    https://vanessastoykov.com.au/:splat    301!
