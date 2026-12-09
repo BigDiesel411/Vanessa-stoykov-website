@@ -37,5 +37,12 @@ var WW_CAMPAIGN = {
     strip.hidden = !on; line.hidden = !on;
     return true;
   }
+  // Apply as soon as the page is drawn (a MutationObserver callback runs before
+  // the browser paints), so the strip never pops in and shifts the layout.
+  var done = false;
+  function tryApply() { if (!done && apply()) { done = true; if (mo) mo.disconnect(); } }
+  var mo = window.MutationObserver ? new MutationObserver(tryApply) : null;
+  if (mo) mo.observe(document.documentElement, { childList: true, subtree: true });
+  tryApply();
   var tries = 0, t = setInterval(function () { tries++; apply(); if (tries > 80) clearInterval(t); }, 150);
 })();
