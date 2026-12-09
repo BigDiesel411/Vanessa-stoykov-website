@@ -1,0 +1,10 @@
+Vanessa Stoykov helps leaders stop being overlooked. Keynotes, workshops and one-on-one story coaching for executives who need to build trust fast.
+images/favicon.png
+images/intro-cover.jpg
+images/keynote-cover.jpg
+images/social-cover.png
+images/vanessa-storytelling.jpg
+summary_large_image
+videos/vanessa-introduction.mp4
+videos/vanessa-keynote.mp4
+width=device-width, initial-scale=1.0
