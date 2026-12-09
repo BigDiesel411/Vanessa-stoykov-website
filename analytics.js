@@ -23,6 +23,8 @@
 //                    transaction (value + AUD + item)
 //   enquiry_click    enquiry buttons and booking links
 //   email_click      email links (address never sent)
+//   listen_click     links out to Apple Podcasts, Spotify, Amazon Music and YouTube
+//                    (platform + link_placement)
 //
 // What it does:
 //   - Consent Mode v2 defaults (denied in the EEA, UK and Switzerland, where
@@ -175,6 +177,16 @@
              link_domain: u.hostname, delivery: 'direct' };
   }
 
+  // Podcast and video platform links (Money Dilemmas and other shows).
+  function listenPlatform(href) {
+    var h = (href || '').toLowerCase();
+    if (h.indexOf('podcasts.apple.com') !== -1) return 'apple_podcasts';
+    if (h.indexOf('open.spotify.com') !== -1) return 'spotify';
+    if (h.indexOf('music.amazon.') !== -1) return 'amazon_music';
+    if (h.indexOf('youtube.com') !== -1 || h.indexOf('youtu.be') !== -1) return 'youtube';
+    return '';
+  }
+
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('a[href], button[data-ww-enquire]') : null;
     if (!el) return;
@@ -189,6 +201,11 @@
       if (href.toLowerCase().indexOf('mail' + 'to' + ':') === 0) { // email link (split so the site guard's link check doesn't match this code)
         // Never send the address itself.
         gtag('event', 'email_click', { link_placement: placement(el) });
+        return;
+      }
+      var platform = listenPlatform(href);
+      if (platform) {
+        gtag('event', 'listen_click', { platform: platform, link_placement: placement(el) });
         return;
       }
       var type = enquiryType(el);
