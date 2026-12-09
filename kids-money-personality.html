@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids Money Personality Quiz</title>
+<meta name="claude:search" content="A quick quiz for parents about how their child acts with money. Pick an age group, answer ten everyday signs, and get one of six kids money personalities with words to say at that age. Parents can join a newsletter to unlock five things to try. Blue, navy and yellow with white speech bubbles. Also a child money type quiz or pocket money quiz.">
+<meta name="description" content="What’s your child’s money personality? A quick quiz for parents from Vanessa Stoykov, with words to say and five things to try this week.">
+<link rel="canonical" href="https://vanessastoykov.com.au/kids-money-personality.html">
+<meta property="og:title" content="What’s your child’s money personality?">
+<meta property="og:description" content="Question Asker, Wanter, Saver, Hustler or Disengaged? Take Vanessa Stoykov’s quick quiz for parents.">
+<meta property="og:url" content="https://vanessastoykov.com.au/kids-money-personality.html">
+<script src="/analytics.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CNL2DQHMLZ"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap">
+<style>
+/* VOICE warm, everyday  IDEA the money sayings you grew up with, in speech bubbles
+   PICTURE the live bubble holding each saying  COLOUR Vanessa's light blue, navy, white, yellow
+   TYPE Bebas Neue + Inter  LAYOUT one column, phone first */
+:root{color-scheme:light;--y:#FFB81C;--n:#001E60;--b:#8ABADD;--p:#F09491}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--b);color:var(--n);font:17px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:18px 20px 48px}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,10vw,64px)}h2{font-size:34px}h3{font-size:25px}
+p{margin:8px 0 0}a{color:inherit;font-weight:700}.small{font-size:15px}
+button,.btn{font:700 18px/1.2 Inter,Arial,sans-serif;min-height:56px;border-radius:10px;border:2px solid var(--n);background:transparent;color:var(--n);cursor:pointer;padding:10px 18px}
+.solid{background:var(--n);color:#fff;width:100%}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:3px}[tabindex="-1"]:focus{outline:0}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.top .home{display:inline;border:0;border-radius:0;padding:0;text-align:right;font-size:15px;text-decoration:underline;white-space:nowrap}
+.logo{display:inline-block;font:400 28px/1 'Bebas Neue',Impact,sans-serif;text-decoration:none}.logo img{display:block;width:170px;height:auto}
+.bar{height:8px;background:#fff8;border-radius:4px;margin-top:18px;overflow:hidden}.bar i{display:block;height:100%;width:10%;background:var(--n);transition:width .25s}
+.bub{position:relative;background:#fff;border-radius:14px;padding:26px 24px;margin:14px 0 46px}
+.bub::after{content:"";position:absolute;left:36px;top:calc(100% - 1px);border-top:28px solid #fff;border-right:40px solid transparent}
+#q .bub{min-height:170px;display:flex;align-items:center}#say{font-size:clamp(34px,8.5vw,52px);line-height:1.04}
+.ans{display:grid;gap:12px}.ans button:hover{background:var(--n);color:#fff}
+.back{border:0;padding-inline:0;min-height:44px;font-size:16px;text-decoration:underline}
+#card h3{margin-top:22px}#card h3:first-child{margin-top:0}
+.old{font-size:23px;line-height:1.3;text-decoration:line-through;text-decoration-color:var(--p);text-decoration-thickness:3px}
+.new{font:400 clamp(32px,8vw,44px)/1.04 'Bebas Neue',Impact,sans-serif}
+.talk{background:var(--y);border-radius:10px;padding:14px 16px;margin-top:22px}
+.box{background:var(--n);color:#fff;border-radius:14px;padding:26px 24px}
+.box label{display:block;font-weight:700;margin-top:14px}
+.box input:not(.hp){display:block;width:100%;min-height:52px;font:16px Inter,Arial,sans-serif;border:2px solid #fff;border-radius:8px;padding:10px 14px;margin-top:6px;background:#fff;color:var(--n)}
+.box .go{background:var(--y);border-color:var(--y);color:var(--n);width:100%;margin-top:20px}
+.err{color:#FFD4D2;font-weight:700}.hp{position:absolute;left:-9999px;width:1px;height:1px}
+ol{padding-left:24px;margin:16px 0 0}li{margin-top:12px}li::marker{font-weight:700}
+.home{display:block;text-align:center;border:2px solid var(--n);border-radius:10px;padding:15px;text-decoration:none}.next{display:grid;gap:12px;margin-top:26px}.foot{border-top:2px solid var(--n);margin-top:30px;padding-top:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<header class="top"><a class="logo" href="https://vanessastoykov.com.au/"><img src="/assets/vslogo-transparent.png" alt="Vanessa Stoykov, home"></a><a class="home" href="https://vanessastoykov.com.au/">← Back to home</a></header>
+<section id="q">
+<h1 id="qh" tabindex="-1">What’s your child’s money personality?</h1>
+<p id="intro">For parents. Think of one child and go with your gut.</p>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div><p class="small" id="count">First, their age</p>
+<div class="bub"><h2 id="say" aria-live="polite">How old are they?</h2></div>
+<div class="ans" id="age"><button data-a="0">12 or under</button><button data-a="1">Teenager</button></div>
+<div class="ans" id="ans" hidden><button data-v="2">That’s my kid</button><button data-v="1">Sometimes</button><button data-v="0">Not my kid</button></div>
+<div class="ans" id="tie" hidden></div>
+<button class="back" id="back" hidden>Go back one</button>
+</section>
+<section id="r" hidden>
+<p>Your child’s money personality is</p><h1 id="rt" tabindex="-1"></h1><p id="ri"></p>
+<div class="bub" id="card"></div>
+<form class="box" id="form" novalidate>
+<h2>Get five things to try this week</h2><p id="pitch"></p>
+<label for="fn">First name</label><input id="fn" autocomplete="given-name">
+<label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email">
+<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="err" id="err" role="alert" hidden></p>
+<button class="go" id="go">Sign me up and show me</button>
+<p class="small">You’re joining Vanessa’s free newsletter. We’ll save the result with your details so we can send you useful things. We don’t ask for your child’s name. Unsubscribe any time. <a href="https://vanessastoykov.com.au/Privacy.dc.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+</form>
+<div class="box" id="plan" hidden><p id="hello"></p><h2 id="ph" tabindex="-1">Five things to try this week</h2><ol id="days"></ol><p id="guide"></p></div>
+<div class="next"><button class="solid" id="share">Send this quiz to someone</button><p class="small" id="shared" role="status"></p><button id="again">Do it for another child</button><a class="home" href="https://vanessastoykov.com.au/money-personality.html">Now find out yours</a><a class="home" href="https://vanessastoykov.com.au/">Back to the homepage</a></div>
+</section>
+<div class="foot small"><p><b>Money worries feeling heavy?</b> National Debt Helpline, free and confidential: <a href="tel:1800007007">1800 007 007</a>. Lifeline, 24 hours: <a href="tel:131114">13 11 14</a>.</p><p>General information only. It doesn’t consider your personal circumstances, and this isn’t a psychological test.</p></div>
+</main>
+<script>{
+// Newsletter list: same Mailchimp audience as newsletter-mailchimp.js. KIDTYPE is a text field to add in Mailchimp.
+const ACTION='https://vanessastoykov.us18.list-manage.com/subscribe/post?u=5bafccece958e5ca2514b2ee2&id=0681d8d525',HONEY='b_5bafccece958e5ca2514b2ee2_0681d8d525';
+const LIVE=['vanessastoykov.com.au','www.vanessastoykov.com.au'].includes(location.hostname),URL_='https://vanessastoykov.com.au/kids-money-personality.html';
+const T=[
+{n:'The Question Asker',i:'Why, how, how much? They want to know how the world works, and money is part of it.',need:'Real answers, with detail.',say:['Good question. Let’s work it out together.','Want to see how our home loan or rent works?'],
+ d:['Let them ask three money questions and answer every one honestly.','Show them a real bill and explain each line.','Explain how a credit card works, including the interest.','Ask them to find the better deal on something you buy every week.','If you don’t know an answer, look it up together.']},
+{n:'The Wanter',i:'They want it, and they want it now. They feel things in a big way, and waiting is hard.',need:'To see the trade-off.',say:['We can do this or the movies. Which one matters more?','If you buy that now, what will you miss out on later?'],
+ d:['Start a wish list. Anything they want goes on it for a week first.','Offer a choice between two things and let them decide.','Put some of their pocket money aside before any gets spent.','Let them run out, and don’t top it up.','Notice out loud when they wait for something.']},
+{n:'The Saver',i:'They know exactly what’s in the money box. Saving makes them feel safe.',need:'Permission to enjoy some of it.',say:['You saved for this. How does it feel to choose it?','What’s the saving for? Let’s give it a name.'],
+ d:['Ask what they’re saving for. Help them pick something.','Split their money three ways: spend, save and give.','Plan one small thing to buy, just for fun.','Show them how interest makes savings grow.','Check they’re not worried about your money. Tell them what’s OK.']},
+{n:'The Hustler',i:'They’ve already worked out what they could sell you. They see a chance to earn everywhere.',need:'A project, and a few ground rules.',say:['What would it cost to make, and what would you charge?','What’s left after you’ve paid for everything?'],
+ d:['Help them choose one small money-making idea.','Write down what it costs and what they’ll charge.','Work out the profit together.','Talk about being fair to customers, friends and siblings.','Agree how much gets saved before they start the next idea.']},
+{n:'The Disengaged',i:'Money? They couldn’t care less. It hasn’t felt real to them yet.',need:'Hands-on practice. Skip the lecture.',say:['Here’s $10. You’re in charge of getting the milk and bread.','You’re paying tonight. Here’s my money, check the bill.'],
+ d:['Give them cash and a short shopping list.','Let them pay at the counter and check the change.','Hand over one small budget, like school lunches or a birthday present.','Link money to something they already love.','Keep the chat under two minutes, then do it again next week.']},
+{n:'The Dark Horse',i:'They haven’t shown their hand yet. That’s fine. You get to watch and find out.',need:'A chance to have a go.',say:['If I gave you $10, what would you do with it?','What would you do with your first pay?'],
+ d:['Give them a small amount and say nothing. See what they do.','Ask what they think things cost at the shops.','Talk about one thing you saved up for at their age.','Let them make one family money choice, like Friday’s dinner.','Do this quiz again in a few months.']}];
+const Q=[[0,'They ask what things cost.'],[1,'They want it now.'],[2,'They know exactly what’s in their money box or account.'],[3,'They’re always cooking up ways to make money.'],[4,'They lose track of their own money.'],[0,'One answer leads to five more questions.'],[1,'Money’s gone the day they get it.'],[2,'They hate spending their own money.'],[3,'They’ll do a job if there’s cash in it.'],[4,'They switch off when money comes up.']];
+const $=i=>document.getElementById(i),ga=(e,p)=>{try{window.gtag&&gtag('event',e,p||{})}catch(x){}};
+let A=[],age=null,pick=null,joined='',seen=false,began=false;
+const tied=()=>{const S=T.slice(0,5).map((_,t)=>Q.reduce((n,q,i)=>n+(q[0]===t?A[i]:0),0)),m=Math.max(...S);return m<2?[5]:[0,1,2,3,4].filter(t=>S[t]===m)};
+function show(top){
+ const i=A.length,end=i>=Q.length,c=end?tied():[],type=end?(c.length===1?c[0]:c.includes(pick)?pick:null):null,done=type!==null;
+ $('q').hidden=done;$('r').hidden=!done;$('back').hidden=age===null;$('age').hidden=age!==null;
+ if(!done){
+  $('ans').hidden=end||age===null;$('tie').hidden=!end;$('intro').hidden=age!==null;
+  $('say').textContent=age===null?'How old are they?':end?'Last one. Which do they need most?':Q[i][1];
+  $('count').textContent=age===null?'First, their age':end?'Nearly there':(i+1)+' of '+Q.length;$('fill').style.width=Math.min(i+1,10)*10+'%';
+  if(end)$('tie').innerHTML=c.map(t=>`<button data-t="${t}">${T[t].need}</button>`).join('');
+  return}
+ const t=T[type];
+ $('rt').textContent=t.n;$('ri').textContent=t.i;
+ $('card').innerHTML=`<h3>What they need from you</h3><p class="new">${t.need}</p><div class="talk"><b>Say this</b><br>“${t.say[age]}”</div>`;
+ $('pitch').textContent='Easy ideas for raising '+t.n.replace('The ',/^The [AEIOU]/.test(t.n)?'an ':'a ')+'. Join my free newsletter and they’ll open right here.';
+ $('form').hidden=!!joined;$('plan').hidden=!joined;
+ $('days').innerHTML=t.d.map(x=>`<li>${x}</li>`).join('');
+ $('hello').textContent=joined==='preview'?'Preview only: nothing was sent to Mailchimp.':'You’re in. I’m so glad you’re here. Vanessa x';
+ $('guide').innerHTML='Got grown-up kids too? Get my free guide, <a href="https://vanessastoykov.com.au/Guides.dc.html">The Adult Children Money Guide</a>.';
+ $('go').dataset.type=type;
+ if(!seen){seen=true;ga('quiz_complete',{quiz:'kids_money_personality',money_type:t.n})}
+ if(top){scrollTo(0,0);$('rt').focus({preventScroll:true})}
+}
+$('ans').onclick=e=>{const b=e.target.closest('button');if(!b||A.length>=Q.length)return;if(!began){began=true;ga('quiz_start',{quiz:'kids_money_personality'})}A.push(+b.dataset.v);b.blur();show(true)};
+$('tie').onclick=e=>{const b=e.target.closest('button');if(b){pick=+b.dataset.t;show(true)}};
+$('age').onclick=e=>{const b=e.target.closest('button');if(b){age=+b.dataset.a;b.blur();show()}};
+$('back').onclick=()=>{if(A.length)A.pop();else age=null;pick=null;show()};
+$('again').onclick=()=>{A=[];age=pick=null;seen=began=false;$('shared').textContent='';show();scrollTo(0,0);$('qh').focus({preventScroll:true})};
+const fail=m=>{$('err').textContent=m;$('err').hidden=false;$('go').disabled=false;$('go').textContent='Sign me up and show me'};
+$('form').onsubmit=async e=>{
+ e.preventDefault();$('err').hidden=true;const n=$('fn').value.trim(),m=$('em').value.trim();
+ if(!n)return fail('Please enter your first name.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return fail('Please enter a valid email address.');
+ if($('hp').value)return;
+ if(LIVE){
+  $('go').disabled=true;$('go').textContent='Signing you up…';
+  const b=new URLSearchParams({EMAIL:m,FNAME:n,NEWSLETTER:'Yes',KIDTYPE:T[$('go').dataset.type].n,[HONEY]:''});
+  try{await fetch(ACTION,{method:'POST',mode:'no-cors',body:b})}catch(x){return fail('That didn’t go through. Check your connection and try again.')}
+  ga('sign_up',{method:'kids_money_personality_quiz'});joined='live';
+ }else joined='preview';
+ $('go').disabled=false;$('go').textContent='Sign me up and show me';show();$('ph').focus();
+};
+$('share').onclick=async()=>{
+ const url=URL_+'?utm_source=friend&utm_medium=share&utm_campaign=kids_money_personality',text='My kid is '+$('rt').textContent.replace('The ','the ')+'. What’s yours?';
+ ga('share',{content_type:'quiz',item_id:'kids_money_personality'});
+ if(LIVE&&navigator.share){try{await navigator.share({title:'What’s your child’s money personality?',text,url})}catch(x){}return}
+ try{await navigator.clipboard.writeText(text+' '+url);$('shared').textContent='Copied. Paste it into a message.'}catch(x){$('shared').textContent=url}
+};
+const start=d=>{A=Array.isArray(d?.A)?d.A:[];age=d?.age??null;pick=d?.pick??null;joined=d?.joined||'';show()},hot=window.claude?.hot;
+hot?.snapshot?.(()=>({A,age,pick,joined}));hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
