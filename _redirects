@@ -15,7 +15,8 @@ https://www.vanessastoykov.com.au/* https://vanessastoykov.com.au/:splat    301!
 http://www.vanessastoykov.com.au/*  https://vanessastoykov.com.au/:splat    301!
 
 # Old site pages -> new equivalents
-/about    /About.dc.html    301
+/about    /About.dc.html    200
+/speaking    /Speaking.dc.html    200
 /media    /About.dc.html    301
 /videos    /Speaking.dc.html    301
 /connect    /Contact.dc.html    301
