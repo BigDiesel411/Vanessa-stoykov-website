@@ -14,11 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: '20' }
+        with: { node-version: '22' }
       - name: Edit photo with Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/photo-edits/edit-photo.mjs
+        run: |
+          mkdir -p needs-review/photo-edits
+          node scripts/photo-edits/edit-photo.mjs > needs-review/photo-edits/log.txt 2>&1 || echo "exit $?" >> needs-review/photo-edits/log.txt
+          if [ -z "$GEMINI_API_KEY" ]; then echo 'secret GEMINI_API_KEY is empty' >> needs-review/photo-edits/log.txt; fi
       - name: Commit results to this branch
         run: |
           git config user.name "github-actions[bot]"
