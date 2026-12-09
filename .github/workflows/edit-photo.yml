@@ -1,0 +1,28 @@
+name: Edit photo (one-off)
+# Runs only on the photo-edit-five-conversations branch. Generates edited
+# versions for review and commits them back to that branch. Nothing goes on
+# the site until Vanessa approves one and it is merged by hand.
+on:
+  push:
+    branches: [photo-edit-five-conversations]
+    paths: ['scripts/photo-edits/**', '.github/workflows/edit-photo.yml']
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Edit photo with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/photo-edits/edit-photo.mjs
+      - name: Commit results to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add needs-review/photo-edits
+          git commit -m "Photo edit results for review [skip ci]" || echo "nothing to commit"
+          git push
