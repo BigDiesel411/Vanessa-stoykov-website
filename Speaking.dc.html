@@ -68,6 +68,13 @@
   .topic-link:hover { color: #F09491 !important; text-decoration: underline; }
   .topics-nav:hover .topics-trigger svg { transform: rotate(180deg); }
   .topics-trigger svg { transition: transform 0.15s; }
+  .sp-quotes-wrap { background:#FFFFFF; padding:64px 24px; }
+  .sp-quotes { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:20px; align-items:stretch; }
+  .sp-quote { margin:0; min-width:0; background:#F7F5F2; border-radius:20px; padding:30px 28px 26px; display:flex; flex-direction:column; border-top:4px solid #FFB81C; }
+  .sp-mark { font-family:Georgia,serif; font-size:64px; line-height:0.5; height:30px; color:#FFB81C; }
+  .sp-text { margin:0 0 22px; font-style:italic; font-size:clamp(18px,1.6vw,21px); line-height:1.5; color:#001E60; flex:1; }
+  .sp-who { font-size:14px; line-height:1.5; color:#5a6a8f; padding-top:16px; border-top:1px solid #E4E0DA; }
+  .sp-who span { font-weight:700; color:#001E60; }
 </style>
 <link rel="stylesheet" href="mobile.css">
 <script src="mobile-nav.js"></script>
@@ -195,26 +202,27 @@
   </div>
 </section>
 
-<section aria-label="What audiences say" style="background:#FFFFFF;padding:72px 24px;">
-  <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:56px;">
-      <figure style="margin:0;min-width:0;border-left:2px solid #FFB81C;padding-left:28px;">
-        <div aria-hidden="true" style="font-family:Georgia,serif;font-size:56px;line-height:0.6;color:#FFB81C;margin-bottom:10px;">“</div>
-        <blockquote style="margin:0 0 18px;font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.5;color:#001E60;">Great session and really useful to hear practical ways for us all to increase our financial literacy.</blockquote>
-        <figcaption style="font-size:14px;line-height:1.5;color:#5a6a8f;"><span style="font-weight:700;color:#001E60;">Janelle Sowerby</span><br>HR Executive, Zurich Financial Services</figcaption>
+<section aria-label="What audiences say" class="sp-quotes-wrap">
+  <div class="sp-quotes">
+      <figure class="sp-quote">
+        <div aria-hidden="true" class="sp-mark">“</div>
+        <blockquote class="sp-text">Great session and really useful to hear practical ways for us all to increase our financial literacy.</blockquote>
+        <figcaption class="sp-who"><span>Janelle Sowerby</span><br>HR Executive, Zurich Financial Services</figcaption>
       </figure>
-      <figure style="margin:0;min-width:0;border-left:2px solid #FFB81C;padding-left:28px;">
-        <p style="margin:0 0 18px;font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.5;color:#001E60;">Vanessa delivered an engaging, practical financial wellbeing session that gave the team useful ways to take control, plan ahead and reduce money stress. She made a difficult topic feel approachable and even enjoyable.</p>
-        <figcaption style="font-size:14px;line-height:1.5;color:#5a6a8f;"><span style="font-weight:700;color:#001E60;">Chloe Groves</span><br>Glencore Australia</figcaption>
+      <figure class="sp-quote">
+        <div aria-hidden="true" class="sp-mark">“</div>
+        <blockquote class="sp-text">Vanessa delivered an engaging, practical financial wellbeing session that gave the team useful ways to take control, plan ahead and reduce money stress. She made a difficult topic feel approachable and even enjoyable.</blockquote>
+        <figcaption class="sp-who"><span>Chloe Groves</span><br>Glencore Australia</figcaption>
       </figure>
-      <figure style="margin:0;min-width:0;border-left:2px solid #FFB81C;padding-left:28px;">
-        <div aria-hidden="true" style="font-family:Georgia,serif;font-size:56px;line-height:0.6;color:#FFB81C;margin-bottom:10px;">“</div>
-        <blockquote style="margin:0 0 18px;font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.5;color:#001E60;">The perfect mix of storytelling, humour and practical advice.</blockquote>
-        <figcaption style="font-size:14px;line-height:1.5;color:#5a6a8f;"><span style="font-weight:700;color:#001E60;">Jill Rezdojvic</span><br>Head of HR, GPT Group</figcaption>
+      <figure class="sp-quote">
+        <div aria-hidden="true" class="sp-mark">“</div>
+        <blockquote class="sp-text">The perfect mix of storytelling, humour and practical advice.</blockquote>
+        <figcaption class="sp-who"><span>Jill Rezdojvic</span><br>Head of HR, GPT Group</figcaption>
       </figure>
-      <figure style="margin:0;min-width:0;border-left:2px solid #FFB81C;padding-left:28px;">
-        <div aria-hidden="true" style="font-family:Georgia,serif;font-size:56px;line-height:0.6;color:#FFB81C;margin-bottom:10px;">“</div>
-        <blockquote style="margin:0 0 18px;font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.5;color:#001E60;">One of the most practical and thought-provoking presentations we’ve had.</blockquote>
-        <figcaption style="font-size:14px;line-height:1.5;color:#5a6a8f;"><span style="font-weight:700;color:#001E60;">Robyn Evans</span><br>NSW Government Primary Principals Association</figcaption>
+      <figure class="sp-quote">
+        <div aria-hidden="true" class="sp-mark">“</div>
+        <blockquote class="sp-text">One of the most practical and thought-provoking presentations we’ve had.</blockquote>
+        <figcaption class="sp-who"><span>Robyn Evans</span><br>NSW Government Primary Principals Association</figcaption>
       </figure>
   </div>
 </section>
@@ -239,22 +247,22 @@
   </div>
 </section>
 
-<section aria-label="What audiences say" style="background:#FFFFFF;padding:72px 24px;">
-  <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:56px;">
-      <figure style="margin:0;min-width:0;border-left:2px solid #FFB81C;padding-left:28px;">
-        <div aria-hidden="true" style="font-family:Georgia,serif;font-size:56px;line-height:0.6;color:#FFB81C;margin-bottom:10px;">“</div>
-        <blockquote style="margin:0 0 18px;font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.5;color:#001E60;">You inspire and lead with honesty, passion and great wit in storytelling.</blockquote>
-        <figcaption style="font-size:14px;line-height:1.5;color:#5a6a8f;"><span style="font-weight:700;color:#001E60;">Rebecca Jacques</span><br>Head of Wealth Management Investment Solutions, Mercer</figcaption>
+<section aria-label="What audiences say" class="sp-quotes-wrap">
+  <div class="sp-quotes">
+      <figure class="sp-quote">
+        <div aria-hidden="true" class="sp-mark">“</div>
+        <blockquote class="sp-text">You inspire and lead with honesty, passion and great wit in storytelling.</blockquote>
+        <figcaption class="sp-who"><span>Rebecca Jacques</span><br>Head of Wealth Management Investment Solutions, Mercer</figcaption>
       </figure>
-      <figure style="margin:0;min-width:0;border-left:2px solid #FFB81C;padding-left:28px;">
-        <div aria-hidden="true" style="font-family:Georgia,serif;font-size:56px;line-height:0.6;color:#FFB81C;margin-bottom:10px;">“</div>
-        <blockquote style="margin:0 0 18px;font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.5;color:#001E60;">If you want to engage your team, strengthen your message or elevate your business, book her now.</blockquote>
-        <figcaption style="font-size:14px;line-height:1.5;color:#5a6a8f;"><span style="font-weight:700;color:#001E60;">Rebecca Martin</span><br>Founder and Facilitator of CEO and Founder Groups</figcaption>
+      <figure class="sp-quote">
+        <div aria-hidden="true" class="sp-mark">“</div>
+        <blockquote class="sp-text">If you want to engage your team, strengthen your message or elevate your business, book her now.</blockquote>
+        <figcaption class="sp-who"><span>Rebecca Martin</span><br>Founder and Facilitator of CEO and Founder Groups</figcaption>
       </figure>
-      <figure style="margin:0;min-width:0;border-left:2px solid #FFB81C;padding-left:28px;">
-        <div aria-hidden="true" style="font-family:Georgia,serif;font-size:56px;line-height:0.6;color:#FFB81C;margin-bottom:10px;">“</div>
-        <blockquote style="margin:0 0 18px;font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.5;color:#001E60;">We wanted a keynote who had energy and charisma. Vanessa brought more than expected through her storytelling and authenticity, while also engaging the audience with ideas they could put into practice straight away.</blockquote>
-        <figcaption style="font-size:14px;line-height:1.5;color:#5a6a8f;"><span style="font-weight:700;color:#001E60;">Lauren Purcell</span><br>Head of Marketing, North</figcaption>
+      <figure class="sp-quote">
+        <div aria-hidden="true" class="sp-mark">“</div>
+        <blockquote class="sp-text">We wanted a keynote who had energy and charisma. Vanessa brought more than expected through her storytelling and authenticity, while also engaging the audience with ideas they could put into practice straight away.</blockquote>
+        <figcaption class="sp-who"><span>Lauren Purcell</span><br>Head of Marketing, North</figcaption>
       </figure>
   </div>
 </section>
