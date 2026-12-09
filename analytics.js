@@ -140,6 +140,7 @@
     return t.slice(0, 100);
   }
   function placement(el) {
+    if (el.hasAttribute('data-ww-book')) return el.getAttribute('data-ww-book') || 'page'; // workplace page: hero, enquiry_section, mobile_bar
     if (el.closest('header')) return 'header';
     if (el.closest('footer')) return 'footer';
     return 'page';

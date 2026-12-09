@@ -109,7 +109,7 @@ var BOOKINGS_URL = 'https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d
       '<div class="ww-next">' +
         '<button type="button" class="ww-btn ww-primary" data-ww-enquire="1">1. Submit an enquiry</button>' +
         (url
-          ? '<a class="ww-btn ww-secondary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">2. Book a 15-minute call<span class="ww-sr"> (opens Microsoft Bookings in a new tab)</span></a>'
+          ? '<a class="ww-btn ww-secondary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">2. Give me 15 minutes<span class="ww-sr"> (opens Microsoft Bookings in a new tab)</span></a>'
           : '<span class="ww-btn ww-disabled" aria-disabled="true">2. Booking link coming soon</span>') +
       '</div>' +
       '<button type="button" class="ww-restart" data-ww-restart="1">Change my answers</button>';
@@ -247,6 +247,12 @@ var BOOKINGS_URL = 'https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d
     start();
     return true;
   }
+  // Every "Give me 15 minutes" button on the page uses BOOKINGS_URL.
+  function syncBookLinks() {
+    var u = bookingUrl(); if (!u) return;
+    var links = document.querySelectorAll('a[data-ww-book]');
+    for (var i = 0; i < links.length; i++) if (links[i].getAttribute('href') !== u) links[i].setAttribute('href', u);
+  }
   var tries = 0;
-  var timer = setInterval(function () { tries++; init(); if (tries > 80) clearInterval(timer); }, 150);
+  var timer = setInterval(function () { tries++; init(); syncBookLinks(); if (tries > 80) clearInterval(timer); }, 150);
 })();

@@ -45,12 +45,12 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#001E60">
-<title>Workplace Financial Wellbeing Talk | Vanessa Stoykov</title>
-<meta name="description" content="A tailored online financial wellbeing talk from Vanessa Stoykov plus six months of fortnightly Money Moments emails for your employees. For HR, People &amp; Culture and event teams.">
+<title>Give Your People a Lift | Workplace Financial Wellbeing with Vanessa Stoykov</title>
+<meta name="description" content="A tailored online financial wellbeing session that leaves employees more hopeful, less alone with money worries and clear on their next steps, plus six months of Money Moments emails.">
 <link rel="canonical" href="https://vanessastoykov.com.au/workplacewellbeing.dc.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Workplace Financial Wellbeing Talk | Vanessa Stoykov">
-<meta property="og:description" content="A tailored online financial wellbeing talk plus six months of fortnightly Money Moments emails for your employees.">
+<meta property="og:title" content="Give your people a lift | Vanessa Stoykov">
+<meta property="og:description" content="Less financial fear. More hope. Better money decisions. A tailored online session plus six months of Money Moments.">
 <meta property="og:url" content="https://vanessastoykov.com.au/workplacewellbeing.dc.html">
 <meta property="og:image" content="https://vanessastoykov.com.au/uploads/Unknown-1%20copy%202.jpeg">
 </head>
@@ -145,11 +145,35 @@
   .ww-status:empty { display:none; }
   .ww-bad { color:#B0124F; font-weight:600; }
   .ww-form .ww-btn { align-self:flex-start; }
+  .ww-strip { background:#001E60; color:#FFB81C; text-align:center; font-size:15px; font-weight:700; line-height:1.5; padding:12px 24px; }
+  .ww-sub { font-family:'Bebas Neue',sans-serif; font-size:clamp(24px,2.8vw,32px); line-height:1.15; color:#A8325E; margin:0 0 20px; font-weight:400; }
+  .ww-under { font-size:15px; line-height:1.6; color:#33456f; margin:14px 0 0; max-width:440px; }
+  .ww-proof { margin:28px 0 0; padding-left:16px; border-left:3px solid #FFB81C; font-size:15px; line-height:1.6; color:#33456f; }
+  .ww-proof b { color:#001E60; }
+  .ww-feel { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; }
+  .ww-card { background:#FFFFFF; border:1px solid #E4E0DA; border-top:4px solid #FFB81C; border-radius:16px; padding:22px 20px; font-size:16px; line-height:1.6; color:#33456f; }
+  .ww-card b { display:block; font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:26px; line-height:1.1; color:#001E60; margin-bottom:6px; }
+  .ww-diff { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px 40px; }
+  .ww-diff .ww-item { color:#33456f; }
+  .ww-diff .ww-item strong { color:#001E60; }
+  .ww-todo { background:#FFF3CF; padding:0 4px; }
+  .ww-quotes { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .ww-quote { margin:0; background:#FFFFFF; border:1px solid #E4E0DA; border-radius:16px; padding:26px 24px; }
+  .ww-quote blockquote { margin:0 0 14px; font-style:italic; font-size:19px; line-height:1.5; color:#001E60; }
+  .ww-quote figcaption { font-size:14px; line-height:1.5; color:#5a6a8f; }
+  .ww-quote figcaption span { font-weight:700; color:#001E60; }
+  .ww-steps { margin:0 0 26px; padding-left:20px; font-size:16px; line-height:1.7; color:#33456f; }
+  .ww-sticky { display:none; }
+  @media (max-width:720px) {
+    .ww-sticky { display:flex; position:fixed; left:12px; right:12px; bottom:12px; z-index:50; box-shadow:0 8px 24px rgba(0,30,96,0.25); }
+    body { padding-bottom:76px; }
+  }
   @media (max-width:560px) { .ww-msg { max-width:100%; } .ww-guide { padding:18px 14px 20px; } .ww-form .ww-btn { align-self:stretch; } }
 </style>
 
 <script src="hash-scroll.js"></script>
 <script src="workplace-wellbeing.js"></script>
+<script src="workplace-campaign.js"></script>
 </helmet>
 <div style="width:100%;background:#FDFCFB;overflow-x:hidden;">
 <header style="width:100%;background:#FFFFFF;border-bottom:1px solid #D7D2CB;">
@@ -203,17 +227,21 @@
   </div>
 </header>
 
+<div class="ww-strip" data-ww-campaign="1" hidden></div>
 <section style="padding:64px 24px 72px;background:#F7F5F2;">
   <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:56px;align-items:center;">
     <div>
-      <div class="ww-eyebrow">FOR HR, PEOPLE &amp; CULTURE AND EVENT TEAMS</div>
-      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5.4vw,64px);line-height:1;color:#001E60;margin:0 0 20px;font-weight:400;">Workplace Financial Wellbeing</h1>
-      <p style="font-size:19px;line-height:1.65;color:#33456f;margin:0 0 16px;">An online talk from Vanessa Stoykov, followed by six months of short “Money Moments” emails that keep the conversation going.</p>
-      <p style="font-size:17px;line-height:1.7;color:#33456f;margin:0 0 32px;">Practical, human and free of jargon, it helps your people feel more confident about the money decisions in their lives.</p>
+      <div class="ww-eyebrow">FOR HR, PEOPLE &amp; CULTURE AND BUSINESS LEADERS</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5.4vw,64px);line-height:1;color:#001E60;margin:0 0 12px;font-weight:400;">Give your people a lift.</h1>
+      <p class="ww-sub">Less financial fear. More hope. Better money decisions.</p>
+      <p style="font-size:18px;line-height:1.65;color:#33456f;margin:0 0 16px;">A tailored online session with Vanessa Stoykov that leaves your people feeling more hopeful about their money, less alone with their worries and clear about what to do next. Then six months of Money Moments emails keep the lift going.</p>
+      <p style="font-size:16px;line-height:1.6;color:#001E60;font-weight:700;margin:0 0 28px;" data-ww-campaign-line="1" hidden></p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
-        <a href="#enquiry-guide" class="ww-btn ww-primary">Start your enquiry</a>
+        <a href="https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d74b74b87c50036a3dea71@evolutionmedia.com.au/meetingtype/ohrtcZ_9-keMP1MECMohCA2?anonymous&amp;ismsaljsauthenabled&amp;ep=mCardFromTile" target="_blank" rel="noopener noreferrer" class="ww-btn ww-primary" data-ww-book="hero">Give me 15 minutes<span class="ww-sr"> (opens Microsoft Bookings in a new tab)</span></a>
         <a href="#package" class="ww-textlink">See what’s included</a>
       </div>
+      <p class="ww-under">Tell me about your workforce and I’ll tell you what I think I can do for them.</p>
+      <p class="ww-proof">“Life changing. People took action and had conversations they never would have had.” <b>Boston Scientific</b></p>
     </div>
     <div style="border-radius:20px;overflow:hidden;box-shadow:0 8px 28px rgba(0,30,96,0.10);aspect-ratio:4/3;">
       <img src="uploads/Unknown-1 copy 2.jpeg" alt="Vanessa Stoykov presenting a financial wellbeing session at Zurich, with online participants shown on the screen behind her" style="width:100%;height:100%;object-fit:cover;object-position:55% 50%;display:block;">
@@ -224,10 +252,54 @@
 <section style="padding:80px 24px;">
   <div style="max-width:760px;margin:0 auto;">
     <div class="ww-eyebrow">WHY IT MATTERS</div>
-    <h2 class="ww-h2">Money worries don’t stay at home</h2>
+    <h2 class="ww-h2">Money worries come to work</h2>
+    <p class="ww-p">Most people carry their money worries quietly. Rising costs, the holidays and a new year can make them louder.</p>
     <p class="ww-p">Research shows that financial stress, mental health and social connection tend to go together. AIA Australia’s report <a href="https://www.aia.com.au/content/dam/au-wise/en/docs/reports/financial-wellbeing-the-missing-piece-of-the-wellbeing-puzzle.pdf" target="_blank" rel="noopener noreferrer" class="ww-inline">Financial Wellbeing: The Missing Piece of the Wellbeing Puzzle</a> notes that people experiencing financial challenges are twice as likely to also be experiencing mental health challenges, citing Beyond Blue’s analysis of the Melbourne Institute’s HILDA Survey.</p>
     <p class="ww-p">AIA’s <a href="https://www.aia.com.au/content/dam/au-wise/en/docs/reports/the-power-of-social-connection.pdf" target="_blank" rel="noopener noreferrer" class="ww-inline">The Power of Social Connection</a> report, also drawing on HILDA data, found that more frequent contact with friends and family is associated with lower psychological distress.</p>
     <p class="ww-p" style="margin-bottom:0;">These are associations, not guarantees. A talk isn’t a treatment for mental illness or a fix for loneliness. What it can do is give people practical ideas, a shared language for money and permission to talk about it. If someone is struggling, your Employee Assistance Program or a health professional is the right place for support.</p>
+  </div>
+</section>
+
+<section style="padding:0 24px 80px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div class="ww-eyebrow">AFTER THE SESSION</div>
+    <h2 class="ww-h2">What your people walk out with</h2>
+    <div class="ww-feel">
+      <div class="ww-card"><b>More hopeful</b>about where their money can go from here.</div>
+      <div class="ww-card"><b>Less alone</b>Real stories show them everyone has money worries, and that it’s OK to talk about them.</div>
+      <div class="ww-card"><b>Motivated</b>to make one meaningful change, this month rather than one day.</div>
+      <div class="ww-card"><b>More confident</b>about the money decisions in front of them.</div>
+      <div class="ww-card"><b>Clearer</b>about the first practical steps, and where to go for help.</div>
+    </div>
+    <p class="ww-proof">“...engaging the audience with ideas they could put into practice straight away.” <b>Lauren Purcell, Head of Marketing, North</b></p>
+  </div>
+</section>
+
+<section style="padding:80px 24px;background:#F7F5F2;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div class="ww-eyebrow">WHY VANESSA</div>
+    <h2 class="ww-h2">This isn’t another financial education seminar</h2>
+    <p class="ww-p" style="font-size:20px;color:#001E60;margin-bottom:36px;">Most financial education tells people what they should do. I help them want to do it.</p>
+    <div class="ww-diff">
+      <div class="ww-item"><span class="ww-tick" aria-hidden="true">✓</span><div><strong>Almost 30 years in financial services.</strong> I’ve worked alongside the people who run the money, and the people trying to understand it.</div></div>
+      <div class="ww-item"><span class="ww-tick" aria-hidden="true">✓</span><div><strong>A global window on money worries.</strong> As a Daily Mail money columnist, I read the real dilemmas people bring me every week, from around the world.<br><img src="assets/press/dailymail.png" alt="Daily Mail" style="height:28px;width:auto;margin-top:10px;display:block;"></div></div>
+      <div class="ww-item"><span class="ww-tick" aria-hidden="true">✓</span><div><strong>Stories, not spreadsheets.</strong> Real-life stories make money relatable, so people see themselves in them.</div></div>
+      <div class="ww-item"><span class="ww-tick" aria-hidden="true">✓</span><div><strong>I’ve rebuilt my own financial life.</strong> <span class="ww-todo">[Vanessa’s two or three sentences go here.]</span></div></div>
+      <div class="ww-item"><span class="ww-tick" aria-hidden="true">✓</span><div><strong>Entertaining and thought-provoking.</strong> People laugh, think and keep talking about it afterwards.</div></div>
+      <div class="ww-item"><span class="ww-tick" aria-hidden="true">✓</span><div><strong>It doesn’t end when the session does.</strong> Six months of Money Moments keep people motivated and moving.</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:80px 24px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div class="ww-eyebrow">WHAT PEOPLE SAY</div>
+    <h2 class="ww-h2">What happens in the room</h2>
+    <div class="ww-quotes">
+      <figure class="ww-quote"><blockquote>“The perfect mix of storytelling, humour and practical advice.”</blockquote><figcaption><span>Jill Rezdojvic</span><br>Head of HR, GPT Group</figcaption></figure>
+      <figure class="ww-quote"><blockquote>“One of the most practical and thought-provoking presentations we’ve had.”</blockquote><figcaption><span>Robyn Evans</span><br>NSW Primary Principals Association</figcaption></figure>
+      <figure class="ww-quote"><blockquote>“Vanessa made talking about money fun.”</blockquote><figcaption><span>Glencore Mining</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -235,9 +307,11 @@
   <div style="max-width:1080px;margin:0 auto;background:#001E60;border-radius:24px;padding:clamp(32px,5vw,64px);color:#FFFFFF;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px;align-items:start;">
     <div>
       <div style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#FFB81C;margin-bottom:12px;">THE PACKAGE</div>
-      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 18px;font-weight:400;color:#FFFFFF;">One talk. Six months of Money Moments.</h2>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 18px;font-weight:400;color:#FFFFFF;">One session. Six months of lift.</h2>
       <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,56px);line-height:1;color:#FFB81C;margin:0 0 6px;">AUD $5,000</div>
-      <p style="font-size:15px;line-height:1.6;color:#C7D0E4;margin:0;">For your organisation, with the talk tailored to your people.</p>
+      <p style="font-size:15px;line-height:1.6;color:#C7D0E4;margin:0 0 14px;">For your organisation, with the talk tailored to your people.</p>
+      <p style="font-size:15px;line-height:1.6;color:#FFFFFF;margin:0 0 22px;">An accessible investment in your people. For a team of 200, that’s $25 a person, including six months of follow-up.</p>
+      <p style="font-size:15px;line-height:1.6;color:#C7D0E4;margin:0;font-style:italic;">“Great session and really useful to hear practical ways for us all to increase our financial literacy.”<br><span style="font-style:normal;font-weight:700;color:#FFFFFF;">Janelle Sowerby</span>, HR Executive, Zurich Financial Services</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:22px;">
       <div class="ww-item"><span class="ww-tick" aria-hidden="true">✓</span><div><strong>A tailored online financial wellbeing talk</strong><br>Vanessa shapes the session around your people, your goals and the moment your organisation is in.</div></div>
@@ -247,27 +321,16 @@
   </div>
 </section>
 
-<section style="padding:0 24px 80px;">
-  <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:56px;align-items:center;">
-    <div>
-      <div class="ww-eyebrow">WHY VANESSA</div>
-      <h2 class="ww-h2">Money conversations people actually remember</h2>
-      <p class="ww-p">Vanessa Stoykov is an award-winning storyteller, author, global columnist and media entrepreneur, and the founder of evolution media group. For more than 25 years she has worked alongside leading financial experts and organisations, interviewed thousands of people about money, and spoken on stages across Australia and internationally.</p>
-      <p class="ww-p" style="margin-bottom:0;">She uses real stories to make complex financial ideas relatable, so people leave with practical ways to take more control of their money, and the confidence to keep talking about it.</p>
-    </div>
-    <figure style="margin:0;min-width:0;border-left:2px solid #FFB81C;padding-left:28px;">
-      <div aria-hidden="true" style="font-family:Georgia,serif;font-size:56px;line-height:0.6;color:#FFB81C;margin-bottom:10px;">“</div>
-      <blockquote style="margin:0 0 18px;font-style:italic;font-size:clamp(20px,2.2vw,25px);line-height:1.5;color:#001E60;">Great session and really useful to hear practical ways for us all to increase our financial literacy.</blockquote>
-      <figcaption style="font-size:14px;line-height:1.5;color:#5a6a8f;"><span style="font-weight:700;color:#001E60;">Janelle Sowerby</span><br>HR Executive, Zurich Financial Services</figcaption>
-    </figure>
-  </div>
-</section>
 
 <section id="enquiry-guide" style="padding:80px 24px 96px;background:#F7F5F2;scroll-margin-top:24px;">
   <div style="max-width:720px;margin:0 auto;">
-    <div class="ww-eyebrow">ENQUIRE</div>
-    <h2 class="ww-h2">Is this right for your workplace?</h2>
-    <p class="ww-p">Answer four quick questions about your organisation, then send an enquiry or book a 15-minute call with Vanessa’s team.</p>
+    <div class="ww-eyebrow">LET’S TALK</div>
+    <h2 class="ww-h2">Give me 15 minutes</h2>
+    <p class="ww-p">Tell me about your workforce and I’ll tell you what I think I can do for them. No pitch, no obligation.</p>
+    <ol class="ww-steps"><li>You tell me about your people and the year they’ve had.</li><li>I’ll tell you honestly what I’d do for them.</li><li>If it feels right, we’ll pick a date.</li></ol>
+    <a href="https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d74b74b87c50036a3dea71@evolutionmedia.com.au/meetingtype/ohrtcZ_9-keMP1MECMohCA2?anonymous&amp;ismsaljsauthenabled&amp;ep=mCardFromTile" target="_blank" rel="noopener noreferrer" class="ww-btn ww-primary" data-ww-book="enquiry_section">Book my 15 minutes<span class="ww-sr"> (opens Microsoft Bookings in a new tab)</span></a>
+    <p class="ww-proof">“One of our most highly attended sessions of the year.” <b>Zurich Australia</b></p>
+    <p class="ww-p" style="margin:44px 0 16px;font-weight:700;color:#001E60;">Prefer to answer a few quick questions first?</p>
     <div class="ww-panel">
       <div class="ww-panel-head">
         <span class="ww-avatar" aria-hidden="true">VS</span>
@@ -281,6 +344,7 @@
   </div>
 </section>
 
+<a href="https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d74b74b87c50036a3dea71@evolutionmedia.com.au/meetingtype/ohrtcZ_9-keMP1MECMohCA2?anonymous&amp;ismsaljsauthenabled&amp;ep=mCardFromTile" target="_blank" rel="noopener noreferrer" class="ww-btn ww-primary ww-sticky" data-ww-book="mobile_bar">Give me 15 minutes<span class="ww-sr"> (opens Microsoft Bookings in a new tab)</span></a>
 
 <footer style="background:#F7F5F2;border-top:1px solid #D7D2CB;padding:64px 24px 32px;">
   <div style="max-width:1280px;margin:0 auto;">
