@@ -158,6 +158,8 @@ http://www.vanessastoykov.com.au/*  https://vanessastoykov.com.au/:splat    301!
 /blog/:cat/should-you-combine-finances-after-50    /relationships/should-you-combine-finances-after-50.html    301
 /blog/:cat/what-is-contribution-splitting    /relationships/what-is-contribution-splitting.html    301
 /blog/:cat/when-one-person-earns-more    /relationships/when-one-person-earns-more.html    301
+/blog/podcast_post/episode-3-helping-adult-children-without-risking-retirement    /Episode-3-Helping-Adult-Children.dc.html    301
+/blog/:cat/should-you-be-guarantor-adult-child-home-loan    /adultchildren/guarantor-for-your-adult-childs-home-loan.html    301
 /blog/:cat/why-i-wrote-my-book    /relationships/why-i-wrote-my-book.html    301
 /blog/:cat/why-smart-couples-still-fight-about-money    /relationships/why-smart-couples-still-fight-about-money.html    301
 /blog/:cat/navigating-your-50s-a-womans-guide-to-financial-freedom-in-retirement    /retirement/navigating-your-50s-a-womans-guide-to-financial-freedom-in-retirement.html    301
