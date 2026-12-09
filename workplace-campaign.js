@@ -10,7 +10,7 @@ var WW_CAMPAIGN = {
   from: '2026-12-01',
   to:   '2027-01-31',
   strip: 'Christmas spending, a new year, big hopes and bigger bills. Give your people a lift into 2027.',
-  heroLine: 'Book a session for the first weeks of the new year, while intentions are fresh.'
+  heroLine: 'Book a session for the first quarter of 2027, while new year intentions are still fresh.'
 };
 
 (function () {
