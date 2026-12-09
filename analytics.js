@@ -13,6 +13,7 @@
 //   generate_lead    sent by the form code after the form service confirms:
 //                      form: 'workplace-wellbeing-enquiry' (workplace-wellbeing.js)
 //                      form: 'contact'                     (Contact.dc.html)
+//                      form: 'story-advantage-enquiry'     (story-advantage.js)
 //   sign_up          newsletter / episode-alert subscriptions (method param),
 //                    sent by newsletter-mailchimp.js, money-dilemmas.js, lead-capture.js
 //   file_download    research and guide downloads: direct PDF clicks (here)

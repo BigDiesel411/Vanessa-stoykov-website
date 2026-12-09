@@ -20,6 +20,8 @@ http://www.vanessastoykov.com.au/*  https://vanessastoykov.com.au/:splat    301!
 /videos    /Speaking.dc.html    301
 /connect    /Contact.dc.html    301
 /newsletter    /#newsletter    301
+/story-advantage    /StoryAdvantage.dc.html    200
+/the-story-advantage    /story-advantage    301
 /resources/kids-money    /kids-money-personality.html    301
 /resources/dream-life    /money-personality.html    301
 /resources    /Guides.dc.html    301
