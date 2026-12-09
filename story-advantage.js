@@ -124,6 +124,7 @@
           if (!leadSent) {
             leadSent = true;
             ga('generate_lead', { form: 'story-advantage-enquiry', service: 'story_advantage' });
+            try { (window.dataLayer = window.dataLayer || []).push({ event: 'story_advantage_enquiry_submitted', form_name: 'story-advantage-enquiry' }); } catch (e) {}
             meta('Lead', { content_name: 'Story Advantage Enquiry', lead_type: 'speaker_enquiry' }, true);
             if (window.VANESSA_LINKEDIN_CONVERSION_ID && typeof window.lintrk === 'function') {
               window.lintrk('track', { conversion_id: window.VANESSA_LINKEDIN_CONVERSION_ID });
