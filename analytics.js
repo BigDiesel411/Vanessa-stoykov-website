@@ -23,6 +23,9 @@
 //                    transaction (value + AUD + item)
 //   enquiry_click    enquiry buttons and booking links
 //   email_click      email links (address never sent)
+//   workplace_enquiry_submitted, story_advantage_enquiry_submitted
+//                    dataLayer events for Google Tag Manager (Google Ads
+//                    conversions), not GA4. Pushed only after a real submission.
 //   listen_click     links out to Apple Podcasts, Spotify, Amazon Music and YouTube
 //                    (platform + link_placement)
 //
@@ -218,4 +221,19 @@
       }
     } catch (err) {}
   }, true);
+  // ---- Google Ads conversion: workplace wellbeing enquiry ---------------
+  // On the enquiry thank-you page, tell Google Tag Manager (GTM-WDL7XPBC)
+  // about the enquiry, but only when this browser has just submitted the
+  // form (workplace-wellbeing.js leaves a one-time marker), so direct visits
+  // and reloads never count. No personal details. The page is served at
+  // /workplacewellbeingthanks.dc (Netlify lower-cases addresses), so match
+  // with or without .html and in any case.
+  // GTM trigger: Custom Event "workplace_enquiry_submitted".
+  (function () {
+    if (!/\/workplacewellbeingthanks\.dc(\.html)?$/i.test(location.pathname)) return;
+    var sent = null;
+    try { sent = sessionStorage.getItem('vs_ww_enquiry_sent'); sessionStorage.removeItem('vs_ww_enquiry_sent'); } catch (e) {}
+    if (!sent || Date.now() - Number(sent) > 30 * 60 * 1000) return;
+    window.dataLayer.push({ event: 'workplace_enquiry_submitted', form_name: 'workplace-wellbeing-enquiry' });
+  })();
 })();
