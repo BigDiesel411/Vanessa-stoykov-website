@@ -8,7 +8,7 @@
 // Dates are inclusive, in Sydney time, written YYYY-MM-DD.
 var WW_CAMPAIGN = {
   from: '2026-12-01',
-  to:   '2027-01-31',
+  to:   '2027-02-28',
   strip: 'Christmas spending, a new year, big hopes and bigger bills. Give your people a lift into 2027.',
   heroLine: 'Book a session for the first quarter of 2027, while new year intentions are still fresh.'
 };
