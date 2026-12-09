@@ -64,6 +64,14 @@
   .topics-trigger { border: 1px solid transparent; border-radius: 999px; padding: 8px 14px; transition: background 0.15s, border-color 0.15s; }
   .topics-trigger:hover { background: #F7F5F2; border-color: #D7D2CB; }
   .topic-link:hover { color: #F09491 !important; text-decoration: underline; }
+  .hero-short { display:none; }
+  @media (max-width:600px) {
+    .hero-eyebrow { font-size:10.5px !important; letter-spacing:0.06em !important; padding:5px 10px !important; margin-bottom:16px !important; }
+    .hero-creds { font-size:14px !important; font-weight:600 !important; line-height:1.5 !important; margin-bottom:22px !important; opacity:0.95; }
+    .hero-ctas { gap:10px !important; }
+    .hero-ctas a { padding:13px 20px !important; font-size:11.5px !important; }
+    .hero-long { display:none; } .hero-short { display:inline; }
+  }
   .flashpoints-grid { grid-template-columns: repeat(5, 1fr); }
   .community-title { display:block; font-family:'Bebas Neue',sans-serif; font-size:28px; line-height:1.05; color:#001E60; margin-bottom:6px; }
   .community-title:hover { text-decoration:underline; }
@@ -199,12 +207,12 @@
 
   <div style="position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:0 24px;min-height:calc(100vh - 96px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:210px;">
     <div>
-      <div style="display:inline-block;width:fit-content;font-size:13px;font-weight:700;letter-spacing:0.08em;color:#001E60;background:#F09491;padding:6px 14px;margin-bottom:24px;">EVERY GREAT DECISION STARTS WITH THE RIGHT CONVERSATION</div>
+      <div class="hero-eyebrow" style="display:inline-block;width:fit-content;font-size:13px;font-weight:700;letter-spacing:0.08em;color:#001E60;background:#F09491;padding:6px 14px;margin-bottom:24px;">EVERY GREAT DECISION STARTS WITH THE RIGHT CONVERSATION</div>
       <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,8vw,88px);line-height:0.98;letter-spacing:0.01em;margin:0 0 18px;color:#FFFFFF;max-width:780px;">MONEY DECISIONS<br>ARE LIFE DECISIONS.</h1>
-      <p style="font-size:18px;font-weight:700;line-height:1.4;color:#FFFFFF;margin:0 0 30px;max-width:780px;">Global money columnist for the Daily Mail <span aria-hidden="true" style="color:#F09491;">&middot;</span> Bestselling author <span aria-hidden="true" style="color:#F09491;">&middot;</span> Keynote speaker</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <p class="hero-creds" style="font-size:18px;font-weight:700;line-height:1.4;color:#FFFFFF;margin:0 0 30px;max-width:780px;">Global money columnist for the Daily Mail <span aria-hidden="true" style="color:#F09491;">&middot;</span> Bestselling author <span aria-hidden="true" style="color:#F09491;">&middot;</span> Keynote speaker</p>
+      <div class="hero-ctas" style="display:flex;flex-wrap:wrap;gap:12px;">
         <a href="Guides.dc.html" style="display:inline-block;background:#FFFFFF;color:#001E60;padding:17px 34px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:0.06em;">EXPLORE THE GUIDES</a>
-        <a href="money-personality.html" style="display:inline-block;background:transparent;color:#FFFFFF;border:2px solid #FFFFFF;padding:15px 32px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:0.06em;">WHAT'S YOUR MONEY PERSONALITY?</a>
+        <a href="money-personality.html" style="display:inline-block;background:transparent;color:#FFFFFF;border:2px solid #FFFFFF;padding:15px 32px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:0.06em;"><span class="hero-long">WHAT'S YOUR MONEY PERSONALITY?</span><span class="hero-short">MONEY PERSONALITY QUIZ</span></a>
       </div>
     </div>
     <div class="hero-endorsements" style="position:absolute;left:24px;right:24px;bottom:40px;display:flex;flex-direction:column;gap:6px;max-width:420px;">
