@@ -168,6 +168,19 @@ http://www.vanessastoykov.com.au/*  https://vanessastoykov.com.au/:splat    301!
 /blog/:cat/retirement-turning-savings-into-a-life    /retirement/retirement-turning-savings-into-a-life.html    301
 
 # Any other old blog address -> topics
+# Old posts Google still lists (found via site: search, 10 Dec 2026)
+/blog/financial-freedom/house-rich-cash-poor-financial-planning-after-50/*    /retirement/retirement-asset-rich-cash-poor.html    301
+/blog/financial-freedom/house-rich-cash-poor-financial-planning-after-50    /retirement/retirement-asset-rich-cash-poor.html    301
+/blog/manage-finances/navigating-exhaustion-financial-pressure-50s    /ageingparents/when-you-become-parent-to-your-parents.html    301
+/blog/financial-freedom/start-courageous-conversations-about-money-this-christmas/*    /Books.dc.html    301
+/blog/financial-freedom/start-courageous-conversations-about-money-this-christmas    /Books.dc.html    301
+/blog/financial-freedom/bombed-out-breakthrough    /Topic-CareerIncome.dc.html    301
+# Old categories: send unmatched posts to the matching topic hub, not the homepage
+/blog/podcast_post/*    /Podcasts.dc.html    301
+/blog/family-inheritance/*    /inheritance/Topic-Inheritance.dc.html    301
+/blog/kids-money/*    /Topic-AdultChildren.dc.html    301
+/blog/financial-freedom/*    /Topic-MoneyMindset.dc.html    301
+/blog/manage-finances/*    /Topic-MoneyMindset.dc.html    301
 /blog/*    /#media    301
 
 # Short article addresses (used in earlier shares) -> real article location
