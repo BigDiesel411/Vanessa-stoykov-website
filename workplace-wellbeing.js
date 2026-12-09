@@ -96,7 +96,7 @@ var BOOKINGS_URL = 'https://bookings.cloud.microsoft/bookwithme/user/39d90d2c20d
         '<div class="ww-package-label">Workplace financial wellbeing package</div>' +
         '<div class="ww-price">AUD $5,000</div>' +
         '<ul>' +
-          '<li>One tailored online financial wellbeing talk with Vanessa</li>' +
+          '<li>One tailored online financial wellbeing talk with Vanessa: 45 minutes plus 15 minutes of questions</li>' +
           '<li>Six months of fortnightly “Money Moments” emails for your employees (around 13 ready-to-send emails)</li>' +
           '<li>Each email: one useful idea, a reflection question and a practical next step</li>' +
         '</ul>' +
