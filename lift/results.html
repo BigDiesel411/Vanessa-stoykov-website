@@ -74,6 +74,14 @@
       <p class="muted">Use a new code for each session, so every client gets their own before and after.</p>
       <button class="btn" id="create">Open this session</button>
     </div>
+    <div class="card" style="max-width:620px;margin-top:22px">
+      <h2>Hands-free</h2>
+      <p>Not using your laptop? You don’t need to open anything. The QR code in your deck still collects answers: phones know whether it’s the start or the end, and everything from that day goes into one session named after the date, e.g. <b>talk-2027-02-27</b>. Find it below afterwards and download the report.</p>
+    </div>
+    <div class="card" style="max-width:620px;margin-top:22px">
+      <h2>Past sessions</h2>
+      <div id="past" class="links"><p class="muted">Loading…</p></div>
+    </div>
   </section>
 
   <!-- Live session -->
@@ -137,6 +145,17 @@
       var n = document.getElementById('client').value.trim();
       location.search = '?s=' + encodeURIComponent(code) + (n ? '&n=' + encodeURIComponent(n) : '');
     };
+    fetch('/api/lift?list=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var el = document.getElementById('past'), list = (d && d.sessions) || [];
+      el.innerHTML = list.length ? '' : '<p class="muted">No sessions yet.</p>';
+      list.forEach(function (code) {
+        var a = document.createElement('a');
+        a.href = '?s=' + encodeURIComponent(code) + '&view=1';
+        a.textContent = code;
+        a.style.cssText = 'display:block;padding:10px 0;border-top:1px solid #D7D2CB;font-weight:700;color:#001E60';
+        el.appendChild(a);
+      });
+    }).catch(function () { document.getElementById('past').innerHTML = '<p class="muted">Couldn’t load the list.</p>'; });
     return;
   }
 
@@ -144,7 +163,10 @@
   // This page makes its session the one the permanent QR code opens
   // (vanessastoykov.com.au/lift, the code printed in the slide deck).
   var audienceUrl = location.origin + '/lift';
-  fetch('/api/lift', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ s: s, action: 'current' }) }).catch(function () {});
+  // Opening a session makes it live; viewing a past report (view=1) doesn't.
+  if (params.get('view') !== '1') {
+    fetch('/api/lift', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ s: s, action: 'current' }) }).catch(function () {});
+  }
   document.getElementById('client-title').textContent = client ? client + ' · Money Lift' : 'Money Lift · ' + s;
   document.getElementById('sub').textContent = 'Session ' + s + ' · ' + new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
   document.getElementById('url').textContent = audienceUrl.replace(/^https?:\/\//, '');

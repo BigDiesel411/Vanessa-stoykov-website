@@ -76,12 +76,18 @@
   ];
   var params = new URLSearchParams(location.search);
   var s = (params.get('s') || '').toLowerCase().trim();
+  // Hands-free: with no session open on the results page, answers go to
+  // today's session, e.g. talk-2027-02-27 (Sydney date).
+  function autoCode() {
+    var d = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
+    return 'talk-' + d;
+  }
   if (!s) {
     // Permanent QR code (vanessastoykov.com.au/lift): use the session
     // Vanessa has open on her results screen.
     fetch('/api/lift?current=1', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (d) { if (d && d.s) { location.replace('/lift/?s=' + encodeURIComponent(d.s)); } else { show('bad'); } })
-      .catch(function () { show('bad'); });
+      .then(function (d) { location.replace('/lift/?s=' + encodeURIComponent(d && d.s ? d.s : autoCode())); })
+      .catch(function () { location.replace('/lift/?s=' + encodeURIComponent(autoCode())); });
     return;
   }
   if (!/^[a-z0-9-]{1,40}$/.test(s)) { show('bad'); return; }
@@ -101,17 +107,35 @@
   });
 
   var phase = 'before';
+  var MIN_GAP = 15 * 60 * 1000;   // a phone's end answers come at least 15 minutes after its start answers
+  var LATE = 30 * 60 * 1000;      // a phone new to the session 30+ minutes after the first answer is at the end
+  var info = null;
+
+  function when(p) { var v = Number(store('lift_' + s + '_' + p)); return v > 0 ? v : 0; }
+
+  // Which round this phone is in, and whether it has already answered it.
+  function decide() {
+    var b = when('before'), a = when('after'), now = Date.now();
+    if (info && info.phaseSet) return { phase: info.phase, done: info.phase === 'after' ? !!a : !!b };
+    if (a) return { phase: 'after', done: true };
+    if (b) return now - b >= MIN_GAP ? { phase: 'after', done: false } : { phase: 'before', done: true };
+    if (info && info.firstAt && now - info.firstAt > LATE) return { phase: 'after', done: false };
+    return { phase: 'before', done: false };
+  }
 
   function render() {
-    var done = store('lift_' + s + '_' + phase);
-    if (done) {
+    var d = decide();
+    var changed = d.phase !== phase;
+    phase = d.phase;
+    if (d.done) {
       document.getElementById('thanks-h').textContent = 'Thank you';
       document.getElementById('thanks-p').textContent = phase === 'before'
-        ? 'Keep your phone handy. We’ll check in again at the end.'
+        ? 'Keep your phone handy. Scan the same code again at the end and we’ll check in one more time.'
         : 'That’s it. Thank you for being part of today.';
       show('thanks');
       return;
     }
+    if (!changed && !document.getElementById('form-wrap').hidden) return;
     document.getElementById('round-label').textContent = phase === 'before' ? 'BEFORE WE START' : 'NOW, AT THE END';
     document.getElementById('title').textContent = phase === 'before'
       ? 'How do you feel about your money right now?'
@@ -123,14 +147,14 @@
   function check() {
     return fetch('/api/lift?s=' + encodeURIComponent(s), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (d && d.phase && d.phase !== phase) { phase = d.phase; render(); } })
+      .then(function (d) { if (d && d.before) { info = d; render(); } })
       .catch(function () {});
   }
 
   render();
   check();
-  // If someone keeps this page open, it switches itself to the end-of-session
-  // round when Vanessa opens it.
+  // Keeps the page current if someone leaves it open: Vanessa switching the
+  // round on the results page, or the time passing in hands-free mode.
   setInterval(check, 15000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
 
@@ -145,7 +169,7 @@
     var btn = document.getElementById('go');
     btn.disabled = true; msg.textContent = 'Sending…';
     fetch('/api/lift', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ s: s, phase: phase, a: a }) })
-      .then(function (r) { if (!r.ok) throw new Error(); store('lift_' + s + '_' + phase, '1'); msg.textContent = ''; render(); })
+      .then(function (r) { if (!r.ok) throw new Error(); store('lift_' + s + '_' + phase, String(Date.now())); msg.textContent = ''; render(); })
       .catch(function () { msg.textContent = 'That didn’t send. Please check your connection and try again.'; })
       .then(function () { btn.disabled = false; });
   });
