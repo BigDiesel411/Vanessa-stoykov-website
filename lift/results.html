@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Lift Results | Vanessa Stoykov</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',sans-serif;background:#F7F5F2;color:#001E60}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 28px 56px}
+  .brand{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;color:#A8325E;margin:0 0 6px}
+  h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:0 0 6px}
+  h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;line-height:1.05;margin:0 0 12px}
+  p{line-height:1.55}
+  .muted{color:#5a6a8f;font-size:14px}
+  .card{background:#fff;border-radius:20px;padding:26px;box-shadow:0 4px 18px rgba(0,30,96,.07)}
+  .grid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:28px;align-items:start;margin-top:22px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  #qr{display:flex;justify-content:center;margin:6px 0 12px}
+  #qr img{width:100%;max-width:280px;height:auto;image-rendering:pixelated}
+  .url{font-weight:700;font-size:15px;text-align:center;word-break:break-all;margin:0 0 16px}
+  .btn{display:inline-block;border:0;border-radius:999px;background:#A8325E;color:#fff;font:700 16px 'Inter',sans-serif;padding:13px 20px;cursor:pointer;text-decoration:none}
+  .btn.alt{background:#001E60}
+  .btn.ghost{background:transparent;color:#001E60;border:2px solid #001E60}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .phase{font-weight:700;font-size:13px;letter-spacing:.08em;border-radius:999px;padding:6px 12px;background:#001E60;color:#FFB81C;display:inline-block;margin-bottom:12px}
+  .counts{display:flex;gap:28px;margin:4px 0 20px}
+  .counts b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:48px;line-height:1}
+  .headline{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.05;color:#A8325E;margin:0 0 4px}
+  .q{margin:18px 0}
+  .qlabel{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:17px;margin-bottom:6px}
+  .qlabel span:last-child{color:#A8325E;white-space:nowrap}
+  .bar{display:flex;align-items:center;gap:10px;margin:4px 0}
+  .bar small{width:56px;font-size:12px;color:#5a6a8f;text-transform:uppercase;letter-spacing:.06em}
+  .track{flex:1;height:26px;background:#EFEBE6;border-radius:8px;overflow:hidden}
+  .fill{height:100%;border-radius:8px;transition:width .6s ease}
+  .fill.b{background:#9AA6C2}.fill.a{background:#A8325E}
+  .bar em{width:48px;font-style:normal;font-weight:700;text-align:right}
+  label.f{display:block;font-weight:600;margin:12px 0 6px}
+  input.t{width:100%;font:16px 'Inter',sans-serif;padding:12px 14px;border:2px solid #D7D2CB;border-radius:12px}
+  .links code{display:block;background:#F7F5F2;border-radius:10px;padding:10px 12px;margin:6px 0 12px;word-break:break-all;font-size:14px}
+  .note{font-size:13px;color:#5a6a8f;margin-top:18px}
+  .print-only{display:none}
+  [hidden]{display:none!important}
+  @media print{
+    body{background:#fff}
+    .no-print{display:none!important}
+    .print-only{display:block}
+    .grid{grid-template-columns:1fr}
+    .card{box-shadow:none;padding:0}
+    .fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .track{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="brand">Vanessa Stoykov · Give your people a lift</p>
+
+  <!-- Set-up: create a session -->
+  <section id="setup" hidden>
+    <h1>Money Lift Check</h1>
+    <p>Set up a session for a client. Everyone scans the same QR code at the start and again at the end; you switch the round from this page.</p>
+    <div class="card" style="max-width:620px">
+      <label class="f" for="client">Client name (shown on the report)</label>
+      <input class="t" id="client" placeholder="e.g. Glencore Mining">
+      <label class="f" for="code">Session code (letters, numbers and dashes)</label>
+      <input class="t" id="code" placeholder="e.g. glencore-feb27">
+      <p class="muted">Use a new code for each session, so every client gets their own before and after.</p>
+      <button class="btn" id="create">Open this session</button>
+    </div>
+  </section>
+
+  <!-- Live session -->
+  <section id="live" hidden>
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h1 id="client-title">Money Lift Check</h1>
+        <p class="muted" id="sub"></p>
+      </div>
+      <div class="row no-print">
+        <button class="btn ghost" id="print">Download report (PDF)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card no-print">
+        <span class="phase" id="phase-label">ROUND 1 · BEFORE</span>
+        <h2>Scan to answer</h2>
+        <div id="qr"></div>
+        <p class="url" id="url"></p>
+        <div class="row">
+          <button class="btn alt" id="to-after">Start the end-of-session round</button>
+          <button class="btn ghost" id="to-before" hidden>Back to the first round</button>
+        </div>
+        <p class="note">Same QR code both times. Phones that already answered the first round switch to the end round automatically.</p>
+      </div>
+
+      <div class="card">
+        <div class="counts">
+          <div><b id="n-before">0</b><span class="muted">answered before</span></div>
+          <div><b id="n-after">0</b><span class="muted">answered after</span></div>
+        </div>
+        <p class="headline" id="headline">Waiting for answers…</p>
+        <p class="muted" id="headline-sub">Bars show the share of people who answered 4 or 5 out of 5.</p>
+        <div id="chart"></div>
+        <p class="note">Anonymous, self-reported answers from people in the session, before and after. A snapshot of how people feel, not a controlled study. General education only, not financial advice.</p>
+      </div>
+    </div>
+
+    <div class="card print-only" style="margin-top:20px">
+      <h2>Detail</h2>
+      <table id="table" style="width:100%;border-collapse:collapse;font-size:14px"></table>
+    </div>
+  </section>
+</main>
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  var LABELS = ['Hopeful about their money', 'Confident about money decisions', 'Not alone with money worries', 'Motivated to make a change this month', 'Know their next step'];
+  var params = new URLSearchParams(location.search);
+  var s = (params.get('s') || '').toLowerCase().trim();
+  var client = params.get('n') || '';
+  var valid = /^[a-z0-9-]{1,40}$/.test(s);
+  var data = null;
+
+  if (!valid) {
+    document.getElementById('setup').hidden = false;
+    document.getElementById('create').onclick = function () {
+      var code = document.getElementById('code').value.toLowerCase().trim().replace(/\s+/g, '-');
+      if (!/^[a-z0-9-]{1,40}$/.test(code)) { alert('Session code: use letters, numbers and dashes only.'); return; }
+      var n = document.getElementById('client').value.trim();
+      location.search = '?s=' + encodeURIComponent(code) + (n ? '&n=' + encodeURIComponent(n) : '');
+    };
+    return;
+  }
+
+  document.getElementById('live').hidden = false;
+  var audienceUrl = location.origin + '/lift/?s=' + encodeURIComponent(s);
+  document.getElementById('client-title').textContent = client ? client + ' · Money Lift' : 'Money Lift · ' + s;
+  document.getElementById('sub').textContent = 'Session ' + s + ' · ' + new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('url').textContent = audienceUrl.replace(/^https?:\/\//, '');
+  var qr = qrcode(0, 'M'); qr.addData(audienceUrl); qr.make();
+  document.getElementById('qr').innerHTML = qr.createImgTag(10, 8, 'QR code to answer the Money Lift Check');
+
+  function pctAgree(q) { var n = q.reduce(function (a, b) { return a + b; }, 0); return n ? Math.round((q[3] + q[4]) / n * 100) : null; }
+  function avg(q) { var n = 0, t = 0; q.forEach(function (c, i) { n += c; t += c * (i + 1); }); return n ? t / n : null; }
+
+  function setPhase(p) {
+    document.getElementById('phase-label').textContent = p === 'after' ? 'ROUND 2 · END OF SESSION' : 'ROUND 1 · BEFORE';
+    document.getElementById('to-after').hidden = p === 'after';
+    document.getElementById('to-before').hidden = p !== 'after';
+  }
+
+  function draw() {
+    if (!data) return;
+    setPhase(data.phase);
+    var B = data.before, A = data.after;
+    document.getElementById('n-before').textContent = B.n;
+    document.getElementById('n-after').textContent = A.n;
+    var chart = '', rows = '<tr><th style="text-align:left;padding:6px 0">Question</th><th>Before (4–5)</th><th>After (4–5)</th><th>Avg before</th><th>Avg after</th></tr>';
+    var sumB = 0, sumA = 0, k = 0;
+    LABELS.forEach(function (label, i) {
+      var pb = pctAgree(B.q[i]), pa = pctAgree(A.q[i]), ab = avg(B.q[i]), aa = avg(A.q[i]);
+      if (ab !== null && aa !== null) { sumB += ab; sumA += aa; k++; }
+      var change = (pb !== null && pa !== null) ? ((pa - pb >= 0 ? '+' : '') + (pa - pb) + ' pts') : '';
+      chart += '<div class="q"><div class="qlabel"><span>' + label + '</span><span>' + change + '</span></div>' +
+        '<div class="bar"><small>Before</small><div class="track"><div class="fill b" style="width:' + (pb || 0) + '%"></div></div><em>' + (pb === null ? '–' : pb + '%') + '</em></div>' +
+        '<div class="bar"><small>After</small><div class="track"><div class="fill a" style="width:' + (pa || 0) + '%"></div></div><em>' + (pa === null ? '–' : pa + '%') + '</em></div></div>';
+      rows += '<tr style="border-top:1px solid #D7D2CB"><td style="padding:6px 0">' + label + '</td><td style="text-align:center">' + (pb === null ? '–' : pb + '%') + '</td><td style="text-align:center">' + (pa === null ? '–' : pa + '%') +
+        '</td><td style="text-align:center">' + (ab === null ? '–' : ab.toFixed(1)) + '</td><td style="text-align:center">' + (aa === null ? '–' : aa.toFixed(1)) + '</td></tr>';
+    });
+    document.getElementById('chart').innerHTML = chart;
+    document.getElementById('table').innerHTML = rows;
+    var h = document.getElementById('headline');
+    if (k && B.n && A.n) {
+      var mb = sumB / k, ma = sumA / k, rel = Math.round((ma - mb) / mb * 100);
+      h.textContent = (rel >= 0 ? 'A ' + rel + '% lift' : 'A ' + Math.abs(rel) + '% drop') + ' · average ' + mb.toFixed(1) + ' → ' + ma.toFixed(1) + ' out of 5';
+    } else if (B.n) {
+      h.textContent = B.n + (B.n === 1 ? ' person has' : ' people have') + ' answered. The lift appears once the end round starts.';
+    } else {
+      h.textContent = 'Waiting for answers…';
+    }
+  }
+
+  function load() {
+    return fetch('/api/lift?s=' + encodeURIComponent(s), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.before) { data = d; draw(); } })
+      .catch(function () {});
+  }
+
+  function switchTo(p) {
+    var msg = p === 'after' ? 'Start the end-of-session round? Everyone’s phone will switch to the end questions.' : 'Go back to the first round?';
+    if (!confirm(msg)) return;
+    fetch('/api/lift', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ s: s, action: 'phase', phase: p }) })
+      .then(load);
+  }
+  document.getElementById('to-after').onclick = function () { switchTo('after'); };
+  document.getElementById('to-before').onclick = function () { switchTo('before'); };
+  document.getElementById('print').onclick = function () { window.print(); };
+
+  load();
+  setInterval(load, 5000);
+})();
+</script>
+</body>
+</html>

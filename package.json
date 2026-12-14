@@ -1,8 +1,9 @@
 {
   "name": "vanessa-stoykov-website",
   "private": true,
-  "description": "Only dependency is sharp, used by scripts/article-images to resize/compress generated images. The site itself is static HTML with no build step.",
+  "description": "Only dependency is sharp, used by scripts/article-images to resize/compress generated images. The site itself is static HTML with no build step. @netlify/blobs is used by netlify/functions/lift.mjs (the anonymous before/after Lift quiz at /lift).",
   "dependencies": {
-    "sharp": "^0.35.4"
+    "sharp": "^0.35.4",
+    "@netlify/blobs": "^11.1.13"
   }
 }
