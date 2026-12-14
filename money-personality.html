@@ -3,7 +3,7 @@
 <title>Money Personality Quiz</title>
 <meta name="claude:search" content="A two-minute money personality quiz with ten everyday sayings. People answer That's me, Sometimes or Not me, get one of six money personalities and the old belief to unlearn, then can join a newsletter to unlock a five-day plan. Yellow and navy with white speech bubbles. Also a money mindset or money type quiz, and a newsletter sign-up page.">
 <meta name="description" content="What’s your money personality? Answer ten quick questions, find the old money belief you need to unlearn, and get a five-day plan from Vanessa Stoykov.">
-<link rel="canonical" href="https://vanessastoykov.com.au/money-personality.html">
+<link rel="canonical" href="https://vanessastoykov.com.au/money-personality">
 <meta property="og:title" content="What’s your money personality?">
 <meta property="og:description" content="Ostrich, Passenger, Vault, Rescuer or Lone Wolf? Take Vanessa Stoykov’s two-minute quiz.">
 <meta property="og:image" content="https://vanessastoykov.com.au/assets/social-default.jpg">
@@ -11,7 +11,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vanessastoykov.com.au/assets/social-default.jpg">
-<meta property="og:url" content="https://vanessastoykov.com.au/money-personality.html">
+<meta property="og:url" content="https://vanessastoykov.com.au/money-personality">
 <script src="/analytics.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CNL2DQHMLZ"></script>
 <!-- Google Tag Manager (GTM-WDL7XPBC: Google Ads). Loads after /analytics.js so the consent defaults apply first.
@@ -86,7 +86,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err" id="err" role="alert" hidden></p>
 <button class="go" id="go">Sign me up and show my plan</button>
-<p class="small">You’re joining Vanessa’s free newsletter. We’ll save your money personality with your details so we can send you useful things. Unsubscribe any time. <a href="https://vanessastoykov.com.au/Privacy.dc.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+<p class="small">You’re joining Vanessa’s free newsletter. We’ll save your money personality with your details so we can send you useful things. Unsubscribe any time. <a href="https://vanessastoykov.com.au/privacy.dc" target="_blank" rel="noopener">Privacy Policy</a></p>
 </form>
 <div class="box" id="plan" hidden><p id="hello"></p><h2 id="ph" tabindex="-1">Your five-day money reset</h2><ol id="days"></ol><p id="guide"></p></div>
 <div class="next"><button class="solid" id="share">Send this quiz to someone</button><p class="small" id="shared" role="status"></p><button id="again">Start again</button><a class="btn kids" href="/kids-money-personality.html">What’s your child’s money personality?</a></div>
@@ -96,7 +96,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>{
 // Newsletter list: same Mailchimp audience as newsletter-mailchimp.js. MONEYTYPE is a text field to add in Mailchimp.
 const ACTION='https://vanessastoykov.us18.list-manage.com/subscribe/post?u=5bafccece958e5ca2514b2ee2&id=0681d8d525',HONEY='b_5bafccece958e5ca2514b2ee2_0681d8d525';
-const LIVE=['vanessastoykov.com.au','www.vanessastoykov.com.au'].includes(location.hostname),URL_='https://vanessastoykov.com.au/money-personality.html';
+const LIVE=['vanessastoykov.com.au','www.vanessastoykov.com.au'].includes(location.hostname),URL_='https://vanessastoykov.com.au/money-personality';
 const T=[
 {n:'The Ostrich',i:'You keep going when things are hard. You also leave the envelope unopened, because not knowing feels safer.',old:'If I don’t look, it can’t hurt me.',now:'Looking is how I take charge.',talk:'yourself',ask:'What am I avoiding opening?',
  d:['Open one bill or banking app. Just look, then close it.','Write down what comes in each month.','List what you owe and who you owe it to.','Pick the one that worries you most and call them. Ask what your options are.','Set a ten-minute money date with yourself, same time every week.']},
@@ -130,7 +130,7 @@ function show(top){
  $('form').hidden=!!joined;$('plan').hidden=!joined;
  $('days').innerHTML=t.d.map(x=>`<li>${x}</li>`).join('');
  $('hello').textContent=joined==='preview'?'Preview only: nothing was sent to Mailchimp.':'You’re in. I’m so glad you’re here. Vanessa x';
- $('guide').innerHTML=t.g?`Want to go further? Get my free guide, <a href="https://vanessastoykov.com.au/Guides.dc.html">${t.g}</a>.`:'Want to go further? <a href="https://vanessastoykov.com.au/Guides.dc.html">See my free guides</a>.';
+ $('guide').innerHTML=t.g?`Want to go further? Get my free guide, <a href="https://vanessastoykov.com.au/guides.dc">${t.g}</a>.`:'Want to go further? <a href="https://vanessastoykov.com.au/guides.dc">See my free guides</a>.';
  $('go').dataset.type=type;
  if(!seen){seen=true;ga('quiz_complete',{quiz:'money_personality',money_type:t.n})}
  if(top){scrollTo(0,0);$('rt').focus({preventScroll:true})}
