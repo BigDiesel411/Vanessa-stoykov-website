@@ -3,7 +3,7 @@
 <title>Kids Money Personality Quiz</title>
 <meta name="claude:search" content="A quick quiz for parents about how their child acts with money. Pick an age group, answer ten everyday signs, and get one of six kids money personalities with words to say at that age. Parents can join a newsletter to unlock five things to try. Blue, navy and yellow with white speech bubbles. Also a child money type quiz or pocket money quiz.">
 <meta name="description" content="What’s your child’s money personality? A quick quiz for parents from Vanessa Stoykov, with words to say and five things to try this week.">
-<link rel="canonical" href="https://vanessastoykov.com.au/kids-money-personality.html">
+<link rel="canonical" href="https://vanessastoykov.com.au/kids-money-personality">
 <meta property="og:title" content="What’s your child’s money personality?">
 <meta property="og:description" content="Question Asker, Wanter, Saver, Hustler or Disengaged? Take Vanessa Stoykov’s quick quiz for parents.">
 <meta property="og:image" content="https://vanessastoykov.com.au/assets/social-default.jpg">
@@ -11,7 +11,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vanessastoykov.com.au/assets/social-default.jpg">
-<meta property="og:url" content="https://vanessastoykov.com.au/kids-money-personality.html">
+<meta property="og:url" content="https://vanessastoykov.com.au/kids-money-personality">
 <script src="/analytics.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CNL2DQHMLZ"></script>
 <!-- Google Tag Manager (GTM-WDL7XPBC: Google Ads). Loads after /analytics.js so the consent defaults apply first.
@@ -85,17 +85,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err" id="err" role="alert" hidden></p>
 <button class="go" id="go">Sign me up and show me</button>
-<p class="small">You’re joining Vanessa’s free newsletter. We’ll save the result with your details so we can send you useful things. We don’t ask for your child’s name. Unsubscribe any time. <a href="https://vanessastoykov.com.au/Privacy.dc.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+<p class="small">You’re joining Vanessa’s free newsletter. We’ll save the result with your details so we can send you useful things. We don’t ask for your child’s name. Unsubscribe any time. <a href="https://vanessastoykov.com.au/privacy.dc" target="_blank" rel="noopener">Privacy Policy</a></p>
 </form>
 <div class="box" id="plan" hidden><p id="hello"></p><h2 id="ph" tabindex="-1">Five things to try this week</h2><ol id="days"></ol><p id="guide"></p></div>
-<div class="next"><button class="solid" id="share">Send this quiz to someone</button><p class="small" id="shared" role="status"></p><button id="again">Do it for another child</button><a class="home" href="https://vanessastoykov.com.au/money-personality.html">Now find out yours</a><a class="home" href="https://vanessastoykov.com.au/">Back to the homepage</a></div>
+<div class="next"><button class="solid" id="share">Send this quiz to someone</button><p class="small" id="shared" role="status"></p><button id="again">Do it for another child</button><a class="home" href="https://vanessastoykov.com.au/money-personality">Now find out yours</a><a class="home" href="https://vanessastoykov.com.au/">Back to the homepage</a></div>
 </section>
 <div class="foot small"><p><b>Money worries feeling heavy?</b> National Debt Helpline, free and confidential: <a href="tel:1800007007">1800 007 007</a>. Lifeline, 24 hours: <a href="tel:131114">13 11 14</a>.</p><p>General information only. It doesn’t consider your personal circumstances, and this isn’t a psychological test.</p></div>
 </main>
 <script>{
 // Newsletter list: same Mailchimp audience as newsletter-mailchimp.js. KIDTYPE is a text field to add in Mailchimp.
 const ACTION='https://vanessastoykov.us18.list-manage.com/subscribe/post?u=5bafccece958e5ca2514b2ee2&id=0681d8d525',HONEY='b_5bafccece958e5ca2514b2ee2_0681d8d525';
-const LIVE=['vanessastoykov.com.au','www.vanessastoykov.com.au'].includes(location.hostname),URL_='https://vanessastoykov.com.au/kids-money-personality.html';
+const LIVE=['vanessastoykov.com.au','www.vanessastoykov.com.au'].includes(location.hostname),URL_='https://vanessastoykov.com.au/kids-money-personality';
 const T=[
 {n:'The Question Asker',i:'Why, how, how much? They want to know how the world works, and money is part of it.',need:'Real answers, with detail.',say:['Good question. Let’s work it out together.','Want to see how our home loan or rent works?'],
  d:['Let them ask three money questions and answer every one honestly.','Show them a real bill and explain each line.','Explain how a credit card works, including the interest.','Ask them to find the better deal on something you buy every week.','If you don’t know an answer, look it up together.']},
@@ -129,7 +129,7 @@ function show(top){
  $('form').hidden=!!joined;$('plan').hidden=!joined;
  $('days').innerHTML=t.d.map(x=>`<li>${x}</li>`).join('');
  $('hello').textContent=joined==='preview'?'Preview only: nothing was sent to Mailchimp.':'You’re in. I’m so glad you’re here. Vanessa x';
- $('guide').innerHTML='Got grown-up kids too? Get my free guide, <a href="https://vanessastoykov.com.au/Guides.dc.html">The Adult Children Money Guide</a>.';
+ $('guide').innerHTML='Got grown-up kids too? Get my free guide, <a href="https://vanessastoykov.com.au/guides.dc">The Adult Children Money Guide</a>.';
  $('go').dataset.type=type;
  if(!seen){seen=true;ga('quiz_complete',{quiz:'kids_money_personality',money_type:t.n})}
  if(top){scrollTo(0,0);$('rt').focus({preventScroll:true})}
