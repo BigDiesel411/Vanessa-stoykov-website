@@ -9,6 +9,9 @@
 //   GET  /api/lift?s=CODE                 -> { phase, before:{n,q[]}, after:{n,q[]} }
 //   POST /api/lift  {s, phase, a:[5 ints]} -> records one response
 //   POST /api/lift  {s, action:"phase", phase:"before"|"after"} -> presenter switches round
+//   GET  /api/lift?current=1               -> { s } the session the presenter opened last
+//   POST /api/lift  {s, action:"current"}  -> presenter makes this the session that the
+//                                             permanent QR code (vanessastoykov.com.au/lift) opens
 
 import { getStore } from "@netlify/blobs";
 
@@ -30,6 +33,11 @@ const emptyRound = () => ({ n: 0, q: Array.from({ length: Q }, () => [0, 0, 0, 0
 export default async (req) => {
   const store = getStore({ name: "lift", consistency: "strong" });
   const url = new URL(req.url);
+
+  if (req.method === "GET" && url.searchParams.has("current")) {
+    const cur = (await store.get("_current", { type: "json" })) || {};
+    return json({ s: cur.s || null });
+  }
 
   if (req.method === "GET") {
     const s = cleanCode(url.searchParams.get("s"));
@@ -58,6 +66,11 @@ export default async (req) => {
     }
     const s = cleanCode(body.s);
     if (!s) return json({ error: "Missing or invalid session code" }, 400);
+
+    if (body.action === "current") {
+      await store.setJSON("_current", { s, t: Date.now() });
+      return json({ ok: true, s });
+    }
 
     if (body.action === "phase") {
       if (!PHASES.includes(body.phase)) return json({ error: "Bad round" }, 400);

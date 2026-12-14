@@ -42,8 +42,8 @@
   <p class="brand">Vanessa Stoykov · Give your people a lift</p>
 
   <section id="bad" hidden>
-    <h1>Hmm, that link’s missing a code</h1>
-    <p class="lead">Please scan the QR code on the screen again.</p>
+    <h1>There’s no session open right now</h1>
+    <p class="lead">Please scan the QR code on the screen again in a moment.</p>
   </section>
 
   <section id="form-wrap" hidden>
@@ -76,6 +76,14 @@
   ];
   var params = new URLSearchParams(location.search);
   var s = (params.get('s') || '').toLowerCase().trim();
+  if (!s) {
+    // Permanent QR code (vanessastoykov.com.au/lift): use the session
+    // Vanessa has open on her results screen.
+    fetch('/api/lift?current=1', { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.s) { location.replace('/lift/?s=' + encodeURIComponent(d.s)); } else { show('bad'); } })
+      .catch(function () { show('bad'); });
+    return;
+  }
   if (!/^[a-z0-9-]{1,40}$/.test(s)) { show('bad'); return; }
 
   function show(id) { ['bad', 'form-wrap', 'thanks'].forEach(function (x) { document.getElementById(x).hidden = (x !== id); }); }
