@@ -153,6 +153,35 @@
   from = "/ageingparents/who-pays-for-ageing-parents.html"
   to = "/ageingparents/who-pays-for-ageing-parents.html"
   status = 200
+# Extensionless forms (the canonical addresses since the pretty-URL canonical change)
+[[redirects]]
+  from = "/ageingparents/aged-care-planning-three-costly-mistakes"
+  to = "/ageingparents/aged-care-planning-three-costly-mistakes.html"
+  status = 200
+[[redirects]]
+  from = "/ageingparents/aged-care-the-great-divide"
+  to = "/ageingparents/aged-care-the-great-divide.html"
+  status = 200
+[[redirects]]
+  from = "/ageingparents/inheritance-is-not-a-financial-plan"
+  to = "/ageingparents/inheritance-is-not-a-financial-plan.html"
+  status = 200
+[[redirects]]
+  from = "/ageingparents/talk-to-parents-before-a-crisis"
+  to = "/ageingparents/talk-to-parents-before-a-crisis.html"
+  status = 200
+[[redirects]]
+  from = "/ageingparents/what-do-your-parents-own-and-owe"
+  to = "/ageingparents/what-do-your-parents-own-and-owe.html"
+  status = 200
+[[redirects]]
+  from = "/ageingparents/when-you-become-parent-to-your-parents"
+  to = "/ageingparents/when-you-become-parent-to-your-parents.html"
+  status = 200
+[[redirects]]
+  from = "/ageingparents/who-pays-for-ageing-parents"
+  to = "/ageingparents/who-pays-for-ageing-parents.html"
+  status = 200
 [[redirects]]
   from = "/ageingparents/*"
   to = "/:splat"
