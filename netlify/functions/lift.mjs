@@ -10,6 +10,7 @@
 //   POST /api/lift  {s, phase, a:[5 ints]} -> records one response
 //   POST /api/lift  {s, action:"phase", phase:"before"|"after"} -> presenter switches round
 //   GET  /api/lift?current=1               -> { s } the session the presenter opened last (12 hours)
+//   POST /api/lift  {s, action:"delete"}   -> permanently deletes that session's answers
 //   GET  /api/lift?list=1                  -> { sessions:[codes] } for the past-sessions list
 //   POST /api/lift  {s, action:"current"}  -> presenter makes this the session that the
 //                                             permanent QR code (vanessastoykov.com.au/lift) opens
@@ -78,6 +79,15 @@ export default async (req) => {
     }
     const s = cleanCode(body.s);
     if (!s) return json({ error: "Missing or invalid session code" }, 400);
+
+    if (body.action === "delete") {
+      // Permanently removes every answer and setting for this session.
+      const { blobs } = await store.list({ prefix: `${s}/` });
+      await Promise.all(blobs.map((b) => store.delete(b.key)));
+      const cur = (await store.get("_current", { type: "json" })) || {};
+      if (cur.s === s) await store.delete("_current");
+      return json({ ok: true, deleted: blobs.length });
+    }
 
     if (body.action === "current") {
       await store.setJSON("_current", { s, t: Date.now() });
