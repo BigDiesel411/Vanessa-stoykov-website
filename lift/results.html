@@ -98,7 +98,7 @@
           <button class="btn alt" id="to-after">Start the end-of-session round</button>
           <button class="btn ghost" id="to-before" hidden>Back to the first round</button>
         </div>
-        <p class="note">Same QR code both times. Phones that already answered the first round switch to the end round automatically.</p>
+        <p class="note">Same QR code both times, and it’s the one in your slide deck. Opening this page makes this the live session. Phones that answered the first round switch to the end round automatically.</p>
       </div>
 
       <div class="card">
@@ -141,7 +141,10 @@
   }
 
   document.getElementById('live').hidden = false;
-  var audienceUrl = location.origin + '/lift/?s=' + encodeURIComponent(s);
+  // This page makes its session the one the permanent QR code opens
+  // (vanessastoykov.com.au/lift, the code printed in the slide deck).
+  var audienceUrl = location.origin + '/lift';
+  fetch('/api/lift', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ s: s, action: 'current' }) }).catch(function () {});
   document.getElementById('client-title').textContent = client ? client + ' · Money Lift' : 'Money Lift · ' + s;
   document.getElementById('sub').textContent = 'Session ' + s + ' · ' + new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
   document.getElementById('url').textContent = audienceUrl.replace(/^https?:\/\//, '');
