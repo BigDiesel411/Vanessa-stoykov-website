@@ -1,6 +1,6 @@
 // scripts/latest-articles.mjs
 //
-// Fills the "Latest from Vanessa" row on the home page with the three
+// Fills the "Latest articles" row on the home page with the three
 // newest articles, by the datePublished in each article's schema.
 // Run it whenever an article is published, removed or renamed:
 //
@@ -58,7 +58,7 @@ export function block(items) {
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 32px;">
       <div>
         <p style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#A8325E;">New on the site</p>
-        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,4.2vw,48px);line-height:1.05;color:#001E60;margin:0;">Latest from Vanessa</h2>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,4.2vw,48px);line-height:1.05;color:#001E60;margin:0;">Latest articles</h2>
       </div>
       <a href="#media" style="font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;">Search all articles →</a>
     </div>
@@ -76,7 +76,7 @@ export function current() { return read(HOME).match(RE)?.[0] ?? null; }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const want = block(latest());
   if (process.argv.includes('--check')) {
-    if (current() !== want) { console.error(`${HOME}: "Latest from Vanessa" is out of date. Run: node scripts/latest-articles.mjs`); process.exit(1); }
+    if (current() !== want) { console.error(`${HOME}: "Latest articles" is out of date. Run: node scripts/latest-articles.mjs`); process.exit(1); }
     process.exit(0);
   }
   let s = read(HOME);
@@ -87,5 +87,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     s = s.replace(anchor, want + '\n\n' + anchor);
   }
   fs.writeFileSync(path.join(ROOT, HOME), s);
-  console.log('Latest from Vanessa:', latest().map((a) => a.url).join(', '));
+  console.log('Latest articles:', latest().map((a) => a.url).join(', '));
 }

@@ -319,12 +319,12 @@ for (const relPath of FORMSPREE_FILES) {
   }
 }
 
-// 7. Home page "Latest from Vanessa" row matches the newest articles
+// 7. Home page "Latest articles" row matches the newest articles
 {
   const { block, latest, current } = await import('./latest-articles.mjs');
   const have = current();
-  if (have === null) fails.push('Homepage.dc.html — the "Latest from Vanessa" row (<!-- latest:start -->) is missing');
-  else if (have !== block(latest())) fails.push('Homepage.dc.html — "Latest from Vanessa" is out of date. Run: node scripts/latest-articles.mjs (then re-run the prerender for Homepage.dc.html)');
+  if (have === null) fails.push('Homepage.dc.html — the "Latest articles" row (<!-- latest:start -->) is missing');
+  else if (have !== block(latest())) fails.push('Homepage.dc.html — "Latest articles" is out of date. Run: node scripts/latest-articles.mjs (then re-run the prerender for Homepage.dc.html)');
 }
 
 // ---- report ----
