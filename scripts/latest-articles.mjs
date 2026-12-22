@@ -45,7 +45,7 @@ export function block(items) {
   const card = (a) => {
     const [y, m, dd] = a.date.slice(0, 10).split('-').map(Number);
     return `<a href="${esc(a.url)}" style="display:flex;align-items:stretch;background:#FFFFFF;border:1px solid #E4E0DA;border-radius:14px;overflow:hidden;color:#001E60;">
-        <span style="flex:0 0 112px;background:#F7F5F2;"><img src="${esc(a.img)}" alt="" loading="lazy" width="224" height="224" style="width:100%;height:100%;min-height:112px;object-fit:cover;object-position:left center;display:block;"></span>
+        <span style="flex:0 0 112px;background:#F7F5F2;"><img src="${esc(a.img)}" alt="" loading="lazy" width="224" height="224" style="width:100%;height:100%;min-height:112px;object-fit:cover;object-position:center;display:block;"></span>
         <span style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;min-width:0;">
           <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#A8325E;">${esc(a.topic)}</span>
           <span style="font-family:'Bebas Neue',sans-serif;font-size:21px;line-height:1.05;">${esc(a.title)}</span>
