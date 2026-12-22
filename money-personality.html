@@ -59,6 +59,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .box .go{background:var(--y);border-color:var(--y);color:var(--n);width:100%;margin-top:20px}
 .err{color:#FFD4D2;font-weight:700}.hp{position:absolute;left:-9999px;width:1px;height:1px}
 ol{padding-left:24px;margin:16px 0 0}li{margin-top:12px}li::marker{font-weight:700}
+#plan h2{margin-bottom:4px}.sub{color:var(--y);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin:0}
+ol.tl{list-style:none;padding:0;margin:22px 0 6px;position:relative}
+ol.tl li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;margin:0;padding:0 0 22px}
+ol.tl li:last-child{padding-bottom:0}
+ol.tl li:not(:last-child)::before{content:'';position:absolute;left:21px;top:44px;bottom:0;width:3px;background:rgba(255,184,28,.45)}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--y);color:var(--n);display:grid;place-items:center;font:400 26px/1 'Bebas Neue',Impact,sans-serif;position:relative;z-index:1}
+.dlab{display:block;font:400 26px/1.05 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;color:#fff;padding-top:2px}
+.dlab small{color:var(--y);font:700 12px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:5px}
+.dtx{display:block;margin-top:6px;line-height:1.5}
+#guide{border-top:1px solid rgba(255,255,255,.25);padding-top:16px;margin-top:22px}
 .next{display:grid;gap:12px;margin-top:26px}.foot{border-top:2px solid var(--n);margin-top:30px;padding-top:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -88,7 +98,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button class="go" id="go">Sign me up and show my plan</button>
 <p class="small">You’re joining Vanessa’s free newsletter. We’ll save your money personality with your details so we can send you useful things. Unsubscribe any time. <a href="https://vanessastoykov.com.au/privacy.dc" target="_blank" rel="noopener">Privacy Policy</a></p>
 </form>
-<div class="box" id="plan" hidden><p id="hello"></p><h2 id="ph" tabindex="-1">Your five-day money reset</h2><ol id="days"></ol><p id="guide"></p></div>
+<div class="box" id="plan" hidden><p id="hello"></p><h2 id="ph" tabindex="-1">Your five-day money reset</h2><p class="sub">5 days · one step a day</p><ol id="days" class="tl"></ol><p id="guide"></p></div>
 <div class="next"><button class="solid" id="share">Send this quiz to someone</button><p class="small" id="shared" role="status"></p><button id="again">Start again</button><a class="btn kids" href="/kids-money-personality.html">What’s your child’s money personality?</a></div>
 </section>
 <div class="foot small"><nav class="links" aria-label="More from Vanessa"><a href="https://vanessastoykov.com.au/">Home</a><a href="/Guides.dc.html">Free guides</a><a href="/Topic-MoneyMindset.dc.html">Money Mindset articles</a><a href="/Podcasts.dc.html">Podcasts</a><a href="/Contact.dc.html">Contact</a></nav><p><b>Money worries feeling heavy?</b> National Debt Helpline, free and confidential: <a href="tel:1800007007">1800 007 007</a>. Lifeline, 24 hours: <a href="tel:131114">13 11 14</a>.</p><p>General information only. It doesn’t consider your personal circumstances, and this isn’t a psychological test.</p></div>
@@ -99,17 +109,17 @@ const ACTION='https://vanessastoykov.us18.list-manage.com/subscribe/post?u=5bafc
 const LIVE=['vanessastoykov.com.au','www.vanessastoykov.com.au'].includes(location.hostname),URL_='https://vanessastoykov.com.au/money-personality';
 const T=[
 {n:'The Ostrich',i:'You keep going when things are hard. You also leave the envelope unopened, because not knowing feels safer.',old:'If I don’t look, it can’t hurt me.',now:'Looking is how I take charge.',talk:'yourself',ask:'What am I avoiding opening?',
- d:['Open one bill or banking app. Just look, then close it.','Write down what comes in each month.','List what you owe and who you owe it to.','Pick the one that worries you most and call them. Ask what your options are.','Set a ten-minute money date with yourself, same time every week.']},
+ l:['Look','Income','Debts','Call','Habit'],d:['Open one bill or banking app. Just look, then close it.','Write down what comes in each month.','List what you owe and who you owe it to.','Pick the one that worries you most and call them. Ask what your options are.','Set a ten-minute money date with yourself, same time every week.']},
 {n:'The Passenger',i:'You trust people and you keep the peace. But someone else is driving, and you’re not sure where the money is going.',old:'Money is their department.',now:'It’s my money story too.',talk:'your partner, or whoever runs the money',ask:'Can you show me how it all works?',note:'If someone stops you seeing or using money, or asking doesn’t feel safe, skip this one and call 1800RESPECT on 1800 737 732, 24 hours.',
- d:['Log in to your own super account. If you can’t, reset the password.','Write down every account, loan and insurance policy you know about.','If it’s safe to ask, ask to be shown the ones you don’t know.','Choose one bill or account to look after yourself.','Put a 20-minute money catch-up in the calendar every month.']},
+ l:['Access','Inventory','Ask','Own','Routine'],d:['Log in to your own super account. If you can’t, reset the password.','Write down every account, loan and insurance policy you know about.','If it’s safe to ask, ask to be shown the ones you don’t know.','Choose one bill or account to look after yourself.','Put a 20-minute money catch-up in the calendar every month.']},
 {n:'The Vault',i:'You’re private, loyal and good with a secret. The trouble is, nobody can help with a worry they don’t know about.',old:'It’s rude to talk about money.',now:'Talking about it is how we look after each other.',talk:'your parents and siblings',ask:'If something happened tomorrow, where would I find everything?',
- d:['Write down the money worry you’ve never said out loud.','Pick one person who’d be kind about it.','Tell them one true thing. You don’t have to share a number.','Ask them what money was like in their house growing up.','Write down where your own important papers are and tell someone you trust.'],g:'Ageing and Inheritance'},
+ l:['Name','Choose','Share','Listen','Prepare'],d:['Write down the money worry you’ve never said out loud.','Pick one person who’d be kind about it.','Tell them one true thing. You don’t have to share a number.','Ask them what money was like in their house growing up.','Write down where your own important papers are and tell someone you trust.'],g:'Ageing and Inheritance'},
 {n:'The Rescuer',i:'You’re generous and everyone knows it. You’re also last on your own list, and your future self is paying for it.',old:'If I love them, I say yes.',now:'I can love them and have a limit.',talk:'your kids, or whoever leans on you',ask:'I can help with this much, and this is where it stops.',
- d:['Add up what you gave or lent to other people in the past three months.','Decide what you can afford to give each month. It can be zero.','Practise saying: “Let me think about it and come back to you.”','Move a small amount to yourself before anyone asks.','Tell one person your new limit, kindly.'],g:'The Adult Children Money Guide'},
+ l:['Tally','Limit','Pause','Save','Tell'],d:['Add up what you gave or lent to other people in the past three months.','Decide what you can afford to give each month. It can be zero.','Practise saying: “Let me think about it and come back to you.”','Move a small amount to yourself before anyone asks.','Tell one person your new limit, kindly.'],g:'The Adult Children Money Guide'},
 {n:'The Lone Wolf',i:'You’re capable and you get things done. Somewhere along the way you decided that asking for help means you’ve failed.',old:'I should have worked this out by now.',now:'Nobody taught me, and I can ask.',talk:'an expert',ask:'What should I fix first?',
- d:['Write down the money question you’re embarrassed to ask.','Work out who could answer it: your super fund, your bank, a free financial counsellor or a licensed adviser.','Book the call or send the email.','Gather your numbers, including the bits you’d rather leave out.','Ask: “How are you paid, and what should I fix first?”'],g:'Finding a Financial Planner'},
+ l:['Question','Source','Book','Gather','Fees'],d:['Write down the money question you’re embarrassed to ask.','Work out who could answer it: your super fund, your bank, a free financial counsellor or a licensed adviser.','Book the call or send the email.','Gather your numbers, including the bits you’d rather leave out.','Ask: “How are you paid, and what should I fix first?”'],g:'Finding a Financial Planner'},
 {n:'The Straight Talker',i:'You look at it, you talk about it and you ask when you’re stuck. You’ve already done a lot of unlearning.',now:'I can help someone else start talking.',talk:'someone who finds this hard',ask:'How are you going with money at the moment?',
- d:['Check your bank, power and insurance deals. Ask one for a better price.','Look up your super fund’s fees and long-term returns.','Check your will and your super beneficiaries are up to date.','Ask someone you love how they’re going with money. Then listen.','Choose one goal for the next 12 months and write it down.']}];
+ l:['Deals','Super','Will','Listen','Goal'],d:['Check your bank, power and insurance deals. Ask one for a better price.','Look up your super fund’s fees and long-term returns.','Check your will and your super beneficiaries are up to date.','Ask someone you love how they’re going with money. Then listen.','Choose one goal for the next 12 months and write it down.']}];
 const Q=[[0,'I’ll open it later.'],[1,'I’m just not a numbers person.'],[2,'We didn’t talk about money in our house.'],[3,'I can’t say no to family.'],[4,'Everyone else seems to have this sorted.'],[0,'I’d rather not know my balance.'],[1,'Someone else looks after the money.'],[2,'I’d be embarrassed if people knew.'],[3,'I’ll look after me once everyone else is OK.'],[4,'I’d feel stupid asking for help.']];
 const $=i=>document.getElementById(i),ga=(e,p)=>{try{window.gtag&&gtag('event',e,p||{})}catch(x){}};
 let A=[],pick=null,joined='',seen=false,began=false;
@@ -128,7 +138,7 @@ function show(top){
  $('card').innerHTML=(t.old?`<h3>Unlearn</h3><p class="old">${t.old}</p><h3>Try this instead</h3>`:'<h3>Your next step</h3>')+`<p class="new">${t.now}</p><div class="talk"><b>Your next conversation is with ${t.talk}</b><br>“${t.ask}”</div>${t.note?`<p class="small">${t.note}</p>`:''}`;
  $('pitch').textContent='Five small steps for '+t.n.replace('The ','the ')+', one a day. Join my free newsletter and your plan opens right here.';
  $('form').hidden=!!joined;$('plan').hidden=!joined;
- $('days').innerHTML=t.d.map(x=>`<li>${x}</li>`).join('');
+ $('days').innerHTML=t.d.map((x,k)=>`<li><span class="dot" aria-hidden="true">${k+1}</span><span><span class="dlab"><small>Day ${k+1}</small>${t.l[k]}</span><span class="dtx">${x}</span></span></li>`).join('');
  $('hello').textContent=joined==='preview'?'Preview only: nothing was sent to Mailchimp.':'You’re in. I’m so glad you’re here. Vanessa x';
  $('guide').innerHTML=t.g?`Want to go further? Get my free guide, <a href="https://vanessastoykov.com.au/guides.dc">${t.g}</a>.`:'Want to go further? <a href="https://vanessastoykov.com.au/guides.dc">See my free guides</a>.';
  $('go').dataset.type=type;
