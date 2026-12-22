@@ -139,7 +139,7 @@ function show(top){
  $('pitch').textContent='Five small steps for '+t.n.replace('The ','the ')+', one a day. Join my free newsletter and your plan opens right here.';
  $('form').hidden=!!joined;$('plan').hidden=!joined;
  $('days').innerHTML=t.d.map((x,k)=>`<li><span class="dot" aria-hidden="true">${k+1}</span><span><span class="dlab"><small>Day ${k+1}</small>${t.l[k]}</span><span class="dtx">${x}</span></span></li>`).join('');
- $('hello').textContent=joined==='preview'?'Preview only: nothing was sent to Mailchimp.':'You’re in. I’m so glad you’re here. Vanessa x';
+ $('hello').textContent=joined==='preview'?'Preview only: nothing was sent to Mailchimp.':'';$('hello').hidden=joined!=='preview';
  $('guide').innerHTML=t.g?`Want to go further? Get my free guide, <a href="https://vanessastoykov.com.au/guides.dc">${t.g}</a>.`:'Want to go further? <a href="https://vanessastoykov.com.au/guides.dc">See my free guides</a>.';
  $('go').dataset.type=type;
  if(!seen){seen=true;ga('quiz_complete',{quiz:'money_personality',money_type:t.n})}

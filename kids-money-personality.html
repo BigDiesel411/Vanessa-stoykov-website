@@ -128,7 +128,7 @@ function show(top){
  $('pitch').textContent='Easy ideas for raising '+t.n.replace('The ',/^The [AEIOU]/.test(t.n)?'an ':'a ')+'. Join my free newsletter and they’ll open right here.';
  $('form').hidden=!!joined;$('plan').hidden=!joined;
  $('days').innerHTML=t.d.map(x=>`<li>${x}</li>`).join('');
- $('hello').textContent=joined==='preview'?'Preview only: nothing was sent to Mailchimp.':'You’re in. I’m so glad you’re here. Vanessa x';
+ $('hello').textContent=joined==='preview'?'Preview only: nothing was sent to Mailchimp.':'';$('hello').hidden=joined!=='preview';
  $('guide').innerHTML='Got grown-up kids too? Get my free guide, <a href="https://vanessastoykov.com.au/guides.dc">The Adult Children Money Guide</a>.';
  $('go').dataset.type=type;
  if(!seen){seen=true;ga('quiz_complete',{quiz:'kids_money_personality',money_type:t.n})}
