@@ -1,7 +1,8 @@
 // scripts/latest-articles.mjs
 //
 // Fills the "Latest articles" row on the home page with the three
-// newest articles, by the datePublished in each article's schema.
+// newest articles, by the datePublished in each article's schema (a full
+// date-time sorts after a bare date, so two articles on one day keep order).
 // Run it whenever an article is published, removed or renamed:
 //
 //   node scripts/latest-articles.mjs          # rewrite the row
@@ -31,7 +32,7 @@ export function latest() {
   for (const x of index) {
     if (!x.url.includes('/') || x.url.startsWith('workplace/') || EXCLUDE.has(x.url) || !fs.existsSync(path.join(ROOT, x.url))) continue;
     const s = read(x.url);
-    const d = s.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
+    const d = s.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2}[^"]*)"/);
     const img = s.match(/<meta property="og:image" content="https:\/\/vanessastoykov\.com\.au(\/[^"]+)"/);
     if (!d || !img) continue;
     rows.push({ url: x.url, title: x.title, author: x.author, topic: x.topic, date: d[1], img: img[1] });
@@ -42,9 +43,9 @@ export function latest() {
 
 export function block(items) {
   const card = (a) => {
-    const [y, m, dd] = a.date.split('-').map(Number);
+    const [y, m, dd] = a.date.slice(0, 10).split('-').map(Number);
     return `<a href="${esc(a.url)}" style="display:flex;align-items:stretch;background:#FFFFFF;border:1px solid #E4E0DA;border-radius:14px;overflow:hidden;color:#001E60;">
-        <span style="flex:0 0 112px;background:#F7F5F2;"><img src="${esc(a.img)}" alt="" loading="lazy" width="224" height="224" style="width:100%;height:100%;min-height:112px;object-fit:cover;object-position:left center;display:block;"></span>
+        <span style="flex:0 0 112px;background:#F7F5F2;"><img src="${esc(a.img)}" alt="" loading="lazy" width="224" height="224" style="width:100%;height:100%;min-height:112px;object-fit:cover;object-position:center;display:block;"></span>
         <span style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;min-width:0;">
           <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#A8325E;">${esc(a.topic)}</span>
           <span style="font-family:'Bebas Neue',sans-serif;font-size:21px;line-height:1.05;">${esc(a.title)}</span>
