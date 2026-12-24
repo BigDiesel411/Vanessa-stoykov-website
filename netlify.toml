@@ -341,3 +341,10 @@
   for = "/site.webmanifest"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Paid guides: keep the PDFs out of search results. This does not lock them;
+# PR #79 (Stripe-checked downloads) does that.
+[[headers]]
+  for = "/assets/money-dilemmas/guides/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

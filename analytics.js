@@ -21,6 +21,8 @@
 //   purchase         paid guide thank-you pages, ONLY when Stripe's
 //                    ?session_id=cs_live_... is in the address; once per
 //                    transaction (value + AUD + item)
+//   begin_checkout   clicks through to Stripe for a paid guide (not a sale)
+//   quiz_start, quiz_complete  sent by the two money personality quizzes
 //   enquiry_click    enquiry buttons and booking links
 //   email_click      email links (address never sent)
 //   workplace_enquiry_submitted, story_advantage_enquiry_submitted
@@ -102,10 +104,102 @@
     }
   }
 
+  // ---- Team visits -------------------------------------------------------
+  // Opening any page once with ?vs_team=on marks this browser as the team's
+  // (?vs_team=off undoes it). Its visits are then sent with
+  // traffic_type=internal, which GA4's "Internal Traffic" data filter can
+  // label or exclude. Nothing is hidden until that filter is made active.
+  var team = false;
+  try {
+    var t = new URLSearchParams(location.search).get('vs_team');
+    if (t === 'on') localStorage.setItem('vs_team', '1');
+    if (t === 'off') localStorage.removeItem('vs_team');
+    team = localStorage.getItem('vs_team') === '1';
+    if (t === 'on' || t === 'off') document.addEventListener('DOMContentLoaded', function () {
+      var n = document.createElement('div');
+      n.setAttribute('role', 'status');
+      n.textContent = team ? 'Team mode is on: visits from this browser are marked as internal.' : 'Team mode is off: visits from this browser are counted as normal.';
+      n.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#001E60;color:#fff;padding:14px 18px;border-radius:12px;font:600 15px/1.5 Inter,sans-serif;text-align:center;';
+      document.body.appendChild(n);
+      setTimeout(function () { n.remove(); }, 6000);
+    });
+  } catch (e) {}
+
+  // ---- Automated visits --------------------------------------------------
+  // In Dec 2026 about two thirds of "users" were one crawler: screen
+  // 1280x1200, mostly China and Singapore, direct, 0 seconds. Browsers with
+  // the crawler's screen sizes (or that say they are automated) are counted
+  // only once someone scrolls, taps, types or moves the mouse, so a real
+  // person on such a screen is still counted.
+  function looksAutomated() {
+    try {
+      if (navigator.webdriver) return true;
+      var size = screen.width + 'x' + screen.height;
+      return size === '1280x1200' || size === '1600x1600' || size === '800x600';
+    } catch (e) { return false; }
+  }
+
+  // Report each page under its one official (canonical) address, so
+  // /x and /x.html are a single row in GA4. Campaign tags are kept.
+  function pageAddress() {
+    var here = clean(location.href);
+    try {
+      var c = document.querySelector('link[rel="canonical"]');
+      if (!c) return here;
+      var u = new URL(c.href), h = new URL(here);
+      if (u.hostname.replace(/^www\./, '') !== location.hostname.replace(/^www\./, '')) return here;
+      h.searchParams.delete('vs_team');
+      u.search = h.search;
+      return u.toString();
+    } catch (e) { return here; }
+  }
+
+  // Paid guide details, used by paidGuidePurchase below.
+  var GUIDE_PRICE = 19.95, CURRENCY = 'AUD';
+  var PAID_GUIDES = {
+    'thankyou-bankofmumanddad.dc.html': { item_id: 'guide-bank-of-mum-and-dad', item_name: 'The Bank of Mum and Dad' },
+    'thankyou-divorceguide.dc.html':    { item_id: 'guide-divorce-and-money', item_name: 'Divorce & Money' },
+    'thankyou-propertyguide.dc.html':   { item_id: 'guide-property-and-your-financial-future', item_name: 'Property & Your Financial Future' }
+  };
+  // Stripe Payment Links (guide-release.js) -> guide
+  var CHECKOUTS = {
+    '4gMbJ3gPx6k91H3ckK8Ra00': 'thankyou-divorceguide.dc.html',
+    '00w00ldDlcIx99vdoO8Ra02': 'thankyou-bankofmumanddad.dc.html',
+    '14A3cxdDl37X5XjfwW8Ra01': 'thankyou-propertyguide.dc.html'
+  };
+
   gtag('js', new Date());
-  var cfg = { page_location: clean(location.href) };
-  if (document.referrer) cfg.page_referrer = clean(document.referrer);
-  gtag('config', MEASUREMENT_ID, cfg);
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    var cfg = { page_location: pageAddress() };
+    if (document.title) cfg.page_title = document.title;
+    if (document.referrer) cfg.page_referrer = clean(document.referrer);
+    if (team) cfg.traffic_type = 'internal';
+    gtag('config', MEASUREMENT_ID, cfg);
+    paidGuidePurchase();
+  }
+  // On many pages the title and canonical come after this script, which left
+  // over a quarter of Australian views with no page title. Wait for both.
+  function whenHeadReady(fn) {
+    var ready = function () { return document.title && document.querySelector('link[rel="canonical"]'); };
+    if (ready() || document.readyState !== 'loading') return fn();
+    var done = false, finish = function () { if (!done) { done = true; clearInterval(poll); fn(); } };
+    var poll = setInterval(function () { if (ready()) finish(); }, 25);
+    document.addEventListener('DOMContentLoaded', finish);
+  }
+  var paidReturn = /[?&]session_id=cs_live_/.test(location.search);
+  if (looksAutomated() && !paidReturn) {
+    var wake = ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'scroll'];
+    var human = function () {
+      wake.forEach(function (w) { window.removeEventListener(w, human, true); });
+      whenHeadReady(start);
+    };
+    wake.forEach(function (w) { window.addEventListener(w, human, { capture: true, passive: true }); });
+  } else {
+    whenHeadReady(start);
+  }
 
   // ---- Paid guide purchases --------------------------------------------
   // Stripe Payment Links send buyers to these pages after payment. A purchase
@@ -113,13 +207,7 @@
   // (set each Payment Link's confirmation URL to
   // ...ThankYou-<Guide>.dc.html?session_id={CHECKOUT_SESSION_ID}), so
   // visiting or reloading the page can't create or repeat a sale.
-  var GUIDE_PRICE = 19.95, CURRENCY = 'AUD';
-  var PAID_GUIDES = {
-    'thankyou-bankofmumanddad.dc.html': { item_id: 'guide-bank-of-mum-and-dad', item_name: 'The Bank of Mum and Dad' },
-    'thankyou-divorceguide.dc.html':    { item_id: 'guide-divorce-and-money', item_name: 'Divorce & Money' },
-    'thankyou-propertyguide.dc.html':   { item_id: 'guide-property-and-your-financial-future', item_name: 'Property & Your Financial Future' }
-  };
-  (function () {
+  function paidGuidePurchase() {
     // Netlify serves these pages at lower-case addresses without ".html"
     // (/ThankYou-DivorceGuide.dc.html -> /thankyou-divorceguide.dc), so match both.
     var page = (location.pathname.split('/').pop() || '').toLowerCase().replace(/\.html$/, '') + '.html';
@@ -137,7 +225,7 @@
       items: [{ item_id: guide.item_id, item_name: guide.item_name, item_category: 'Money Dilemmas guide',
                 price: GUIDE_PRICE, quantity: 1 }]
     });
-  })();
+  }
 
   // ---- Enquiry button and email link clicks ----------------------------
   function text(el) {
@@ -204,6 +292,13 @@
       if (href.toLowerCase().indexOf('mail' + 'to' + ':') === 0) { // email link (split so the site guard's link check doesn't match this code)
         // Never send the address itself.
         gtag('event', 'email_click', { link_placement: placement(el) });
+        return;
+      }
+      var buy = href.match(/^https:\/\/buy\.stripe\.com\/([A-Za-z0-9]+)/);
+      if (buy && CHECKOUTS[buy[1]]) { // left for Stripe: an intention to buy, not a sale (see purchase)
+        var g = PAID_GUIDES[CHECKOUTS[buy[1]]];
+        gtag('event', 'begin_checkout', { value: GUIDE_PRICE, currency: CURRENCY, link_placement: placement(el),
+          items: [{ item_id: g.item_id, item_name: g.item_name, item_category: 'Money Dilemmas guide', price: GUIDE_PRICE, quantity: 1 }] });
         return;
       }
       var platform = listenPlatform(href);

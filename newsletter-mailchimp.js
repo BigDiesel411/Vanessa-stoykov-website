@@ -17,7 +17,15 @@
     'Topic-Relationships.dc.html': 'Relationships',
     'Topic-Retirement.dc.html': 'Retirement'
   };
-  var TOPIC = TOPICS[decodeURIComponent(location.pathname.split('/').pop() || '')] || '';
+  // Netlify serves pages in lower case without ".html", so compare that way.
+  // Articles take the topic of the folder they are in.
+  var FOLDERS = { adultchildren: 'Adult Children', ageingparents: 'Ageing Parents', careerincome: 'Career & Income', divorce: 'Divorce',
+    inheritance: 'Inheritance', investing: 'Investing', moneymindset: 'Money Mindset', property: 'Property', relationships: 'Relationships', retirement: 'Retirement' };
+  var norm = function (p) { return p.toLowerCase().replace(/\.html$/, ''); };
+  var parts = decodeURIComponent(location.pathname).split('/').filter(Boolean);
+  var TOPIC = '';
+  Object.keys(TOPICS).forEach(function (k) { if (norm(k) === norm(parts[parts.length - 1] || '')) TOPIC = TOPICS[k]; });
+  if (!TOPIC && parts.length === 2) TOPIC = FOLDERS[parts[0].toLowerCase()] || '';
 
   function panelFor(btn) {
     var el = btn.parentElement;
@@ -122,7 +130,8 @@
       body.append(HONEYPOT, '');
 
       fetch(ACTION, { method: 'POST', mode: 'no-cors', body: body })
-        .catch(function () {})
+        // A dropped connection goes to the error message below, so it is never
+        // shown or counted as a sign-up. (Mailchimp's own reply can't be read.)
         .then(function () { succeed(panel); })
         .catch(function () {
           btn.disabled = false;
