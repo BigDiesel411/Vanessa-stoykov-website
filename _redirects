@@ -177,6 +177,29 @@ http://www.vanessastoykov.com.au/*  https://vanessastoykov.com.au/:splat    301!
 /blog/financial-freedom/bombed-out-breakthrough    /Topic-CareerIncome.dc.html    301
 # Old categories: send unmatched posts to the matching topic hub, not the homepage
 /blog/podcast_post/*    /Podcasts.dc.html    301
+# Old posts that still appear in Google (Search Console, Dec 2026) -> the closest article
+/blog/:cat/stop-supporting-adult-children-financially    /adultchildren/supporting-adult-children-where-to-draw-the-line.html    301
+/blog/:cat/supporting-adult-children-financially-draw-the-line    /adultchildren/supporting-adult-children-where-to-draw-the-line.html    301
+/blog/:cat/supporting-adult-children-financially-fairness-boundaries    /adultchildren/supporting-adult-children-fairness-and-boundaries.html    301
+/blog/:cat/retirement-planning-australia-buy-or-rent-after-50    /property/stay-or-sell-property-in-your-50s.html    301
+/blog/:cat/the-top-3-things-you-should-know-in-your-50s-to-prepare-for-early-retirement    /retirement/navigating-your-50s-a-womans-guide-to-financial-freedom-in-retirement.html    301
+/blog/:cat/inheritance-divorce-financial-planning-australia    /divorce/inheritance-and-divorce-what-happens-to-your-money.html    301
+/blog/:cat/why-inheritance-is-becoming-a-very-big-deal    /inheritance/how-much-will-you-get-the-great-australian-wealth-transfer.html    301
+/blog/:cat/buying-home-with-parent-financial-planning-australia    /property/five-conversations-before-buying-property-together.html    301
+/blog/:cat/chapter-4-the-awkward-unavoidable-conversation-you-need-to-have-with-your-parents-and-siblings    /ageingparents/talk-to-parents-before-a-crisis.html    301
+/blog/:cat/inheritance-planning-after-divorce-second-marriages    /inheritance/inheritance-in-second-relationships.html    301
+/blog/:cat/inheritance-planning-australia-tax-family-pays    /inheritance/inheritance-tax-what-your-family-really-pays.html    301
+/blog/:cat/inheritance-planning-australia-family-disputes-after-will    /inheritance/navigating-family-disputes-after-a-will.html    301
+/blog/:cat/inheritance-planning-dementia-mistakes    /inheritance/inheritance-planning-for-dementia-three-mistakes.html    301
+/blog/:cat/divorce-financial-planning-lessons-women-after-50    /divorce/divorce-financial-lessons-for-women-after-50.html    301
+/blog/:cat/divorce-financial-planning-mistakes-women-over-50    /divorce/divorce-three-mistakes-women-over-50-must-avoid.html    301
+/blog/:cat/combine-finances-after-50-financial-planning-relationships    /relationships/should-you-combine-finances-after-50.html    301
+/blog/:cat/blended-family-finances-rebuild-trust-money-secrets    /relationships/blended-family-finances-rebuilding-trust.html    301
+/blog/:cat/financial-wellbeing-programs    /WorkplaceWellbeing.dc.html    301
+/blog/:cat/alarming-financial-stress-among-australian-employees-how-business-leaders-can-make-a-difference    /workplace/support-employees-financial-stress.html    301
+/blog/:cat/financial-wellness-at-work-key-insights-and-how-to-ask-your-employer-for-support    /workplace/support-employees-financial-stress.html    301
+/blog/:cat/why-your-workplace-might-be-the-best-place-to-start-your-money-journey    /workplace/financial-wellbeing-employee-wellbeing-strategy.html    301
+
 /blog/family-inheritance/*    /inheritance/Topic-Inheritance.dc.html    301
 /blog/kids-money/*    /Topic-AdultChildren.dc.html    301
 /blog/financial-freedom/*    /Topic-MoneyMindset.dc.html    301
