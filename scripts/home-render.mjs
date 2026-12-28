@@ -39,7 +39,7 @@ export function arrange(articles, picks) {
 
   const lead = take(picks?.lead) || fill([], 1)[0];
   const featured = (picks?.featured || []).map(take).filter(Boolean).slice(0, 4);
-  const chosenPicks = (picks?.picks || []).map(take).filter(Boolean).slice(0, 4);
+  const chosenPicks = []; // Editor's Picks are not on the page at the moment
   fill(featured, 4);
   const latest = fill([], LATEST_COUNT);
   const sections = Object.keys(TOPIC_PAGES).map((topic) => {
@@ -115,10 +115,11 @@ export function renderEpisodes(episodes) {
     </div>`;
 }
 
-// The pick-dependent blocks (renderSections is kept for later but not on the page), keyed by the marker name used in Homepage.dc.html.
+// The pick-dependent blocks on the page (renderPicks and renderSections are
+// kept for later but not currently shown), keyed by the marker name used in Homepage.dc.html.
 export function renderAll(articles, picks) {
   const r = arrange(articles, picks);
-  return { top: renderTop(r), latest: renderLatest(r), picks: renderPicks(r) };
+  return { top: renderTop(r), latest: renderLatest(r) };
 }
 
 // Replaces <!-- home:NAME:start --> … <!-- home:NAME:end --> in an HTML string.

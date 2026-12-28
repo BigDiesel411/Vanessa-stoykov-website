@@ -31,7 +31,7 @@
 <body>
 <div class="wrap">
   <h1>Home page editor</h1>
-  <p>Choose what leads the home page. Latest articles, the topic sections and Money Dilemmas update themselves; an article you put here won't be repeated elsewhere on the page.</p>
+  <p>Choose what leads the home page. Latest articles and Money Dilemmas update themselves; an article you put here won't be repeated elsewhere on the page.</p>
   <div class="status" id="status">Loading…</div>
 
   <div class="card">
@@ -51,15 +51,6 @@
   </div>
 
   <div class="card">
-    <h2>Editor’s Picks</h2>
-    <p class="hint">Up to four articles you want to bring back, whenever they were published. Leave on “None” to show fewer.</p>
-    <label for="p0">Pick 1</label><select id="p0"></select>
-    <label for="p1">Pick 2</label><select id="p1"></select>
-    <label for="p2">Pick 3</label><select id="p2"></select>
-    <label for="p3">Pick 4</label><select id="p3"></select>
-  </div>
-
-  <div class="card">
     <label for="pass">Editor passcode</label>
     <input id="pass" type="password" autocomplete="current-password">
     <div class="row">
@@ -73,7 +64,7 @@
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var F = ['f0', 'f1', 'f2', 'f3'], P = ['p0', 'p1', 'p2', 'p3'];
+  var F = ['f0', 'f1', 'f2', 'f3'], P = [];
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function fmt(d) { var p = d.slice(0, 10).split('-'); return (+p[2]) + ' ' + MONTHS[p[1] - 1] + ' ' + p[0]; }
   function fill(sel, list, empty) {
@@ -128,7 +119,7 @@
     send({ picks: {
       lead: $('lead').value,
       featured: F.map(function (id) { return $(id).value; }).filter(Boolean),
-      picks: P.map(function (id) { return $(id).value; }).filter(Boolean)
+      picks: []
     } });
   });
   $('reset').addEventListener('click', function () { send({ action: 'reset' }); });
