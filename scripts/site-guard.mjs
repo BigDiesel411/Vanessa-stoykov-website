@@ -326,9 +326,9 @@ for (const relPath of FORMSPREE_FILES) {
 {
   const { build } = await import('./homepage.mjs');
   const fsx = await import('node:fs');
-  const { missing, html, data } = build();
+  const { missing, html, data, page } = build();
   if (missing.length) fails.push(`Home page card images missing (${missing.length}). Run: python3 scripts/card-images.py`);
-  else if (fsx.readFileSync('Homepage.dc.html', 'utf8') !== html || !fsx.existsSync('assets/home/articles.json') || fsx.readFileSync('assets/home/articles.json', 'utf8') !== data)
+  else if (fsx.readFileSync('Homepage.dc.html', 'utf8') !== html || !fsx.existsSync('assets/home/articles.json') || fsx.readFileSync('assets/home/articles.json', 'utf8') !== data || !fsx.existsSync('articles.html') || fsx.readFileSync('articles.html', 'utf8') !== page)
     fails.push('Homepage.dc.html — editorial blocks are out of date. Run: node scripts/homepage.mjs (then re-run the prerender for Homepage.dc.html)');
 }
 

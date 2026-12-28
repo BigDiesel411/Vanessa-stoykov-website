@@ -1,0 +1,9 @@
+{
+  "_note": "Default Featured stories (one lead and three featured). Vanessa changes these at /editor/ (saved online, no code needed); this file is only the fallback. Paths are article files, e.g. investing/what-is-an-etf.html",
+  "lead": "investing/buying-shares-instead-of-products.html",
+  "featured": [
+    "moneymindset/what-if-today-was-the-day-you-wished-you-could-get-back.html",
+    "moneymindset/alls-fair-kim-kardashian-financial-armour.html",
+    "careerincome/money-conversations-before-maternity-leave.html"
+  ]
+}

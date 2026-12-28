@@ -1,8 +1,11 @@
 // scripts/home-render.mjs
 //
-// Builds the editorial blocks of the home page from the article list.
-// Only Latest articles is on the page now; the top stories, Editor's Picks
-// and topic-section renderers are kept in case Vanessa wants them back.
+// Builds the editorial blocks of the home page (Featured stories and Latest
+// articles) from the article list and Vanessa's picks. Pure functions with no
+// Node or browser APIs, so the same code runs in scripts/homepage.mjs (when
+// the site is committed) and in netlify/edge-functions/home-picks.js (when
+// she changes her featured stories in the editor at /editor/). Editor's Picks
+// and topic-section renderers are kept but not currently on the page.
 
 export const TOPIC_PAGES = {
   'Money Mindset': 'Topic-MoneyMindset.dc.html',
@@ -17,6 +20,7 @@ export const TOPIC_PAGES = {
   'Retirement': 'Topic-Retirement.dc.html',
 };
 export const LATEST_COUNT = 8;
+export const FEATURED_COUNT = 3;
 export const SECTION_COUNT = 3;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -34,10 +38,10 @@ export function arrange(articles, picks) {
   const take = (u) => { const a = byUrl.get(u); if (!a || used.has(u)) return null; used.add(u); return a; };
   const fill = (list, n) => { for (const a of articles) { if (list.length >= n) break; if (!used.has(a.u)) { used.add(a.u); list.push(a); } } return list; };
 
-  // Top stories are not on the page at the moment, so nothing is reserved for them.
-  const lead = null;
-  const featured = [];
+  const lead = take(picks?.lead) || fill([], 1)[0];
+  const featured = (picks?.featured || []).map(take).filter(Boolean).slice(0, FEATURED_COUNT);
   const chosenPicks = []; // Editor's Picks are not on the page at the moment
+  fill(featured, FEATURED_COUNT);
   const latest = fill([], LATEST_COUNT);
   const sections = Object.keys(TOPIC_PAGES).map((topic) => {
     const list = [];
@@ -50,8 +54,9 @@ export function arrange(articles, picks) {
 }
 
 export function renderTop({ lead, featured }) {
-  return `<section class="hm-top" aria-label="Top stories">
+  return `<section class="hm-top" aria-label="Featured stories">
   <div class="hm-wrap">
+    <div class="hm-head"><h2 class="hm-h2">Featured stories</h2></div>
     <div class="hm-top-grid">
       <a class="hm-lead" href="/${esc(lead.u)}">
         <span class="hm-lead-img">${img(lead, true)}</span>
@@ -66,9 +71,9 @@ export function renderTop({ lead, featured }) {
 }
 
 export function renderLatest({ latest }) {
-  return `<section class="hm-latest" aria-label="Latest articles">
+  return `<section class="hm-latest" id="latest" aria-label="Latest articles" style="scroll-margin-top:24px;">
   <div class="hm-wrap">
-    <div class="hm-head"><h2 class="hm-h2">Latest articles</h2><a class="hm-more" href="#newsletter">Get new articles by email →</a></div>
+    <div class="hm-head"><h2 class="hm-h2">Latest articles</h2><span class="hm-head-links"><a class="hm-more" href="#newsletter">Get new articles by email</a><a class="hm-more" href="/articles.html">View all articles →</a></span></div>
     <div class="hm-grid">
       ${latest.map((a) => `<a class="hm-card" href="/${esc(a.u)}"><span class="hm-card-img">${img(a)}</span><span class="hm-card-body">${label(a)}<span class="hm-card-title">${esc(a.t)}</span>${byline(a)}</span></a>`).join('\n      ')}
     </div>
@@ -106,6 +111,13 @@ export function renderSections({ sections }) {
 </section>`;
 }
 
+export function renderEpisodeCta(ep) {
+  return `<a href="${esc(ep.u)}" style="display:inline-flex;align-items:center;gap:12px;background:#FFB81C;color:#001E60;padding:18px 32px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:0.08em;">
+          <svg viewBox="0 0 24 24" style="width:15px;height:15px;" fill="#001E60" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+          WATCH THE LATEST EPISODE
+        </a>`;
+}
+
 export function renderEpisodes(episodes) {
   return `<div class="hm-eps">
       ${episodes.map((e) => `<a class="hm-ep" href="/${esc(e.u)}"><span class="hm-ep-img"><img src="/${esc(e.i)}" alt="" width="640" height="360" loading="lazy" decoding="async"></span><span class="hm-ep-body"><span class="hm-ep-n">Episode ${e.n}</span><span class="hm-ep-title">${esc(e.t)}</span><span class="hm-ep-x">${esc(e.x)}</span></span></a>`).join('\n      ')}
@@ -116,7 +128,7 @@ export function renderEpisodes(episodes) {
 // kept for later but not currently shown), keyed by the marker name used in Homepage.dc.html.
 export function renderAll(articles, picks) {
   const r = arrange(articles, picks);
-  return { latest: renderLatest(r) };
+  return { top: renderTop(r), latest: renderLatest(r) };
 }
 
 // Replaces <!-- home:NAME:start --> … <!-- home:NAME:end --> in an HTML string.
