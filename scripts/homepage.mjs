@@ -67,7 +67,7 @@ export function articlesPage(list) {
   const header = s.slice(s.indexOf('<body>'), s.indexOf('<main>'));
   const footer = s.slice(s.indexOf('</main>') + 7);
   const TITLE = 'All Articles | Vanessa Stoykov';
-  const DESC = 'Every article from Vanessa Stoykov, newest first: money mindset, investing, inheritance, relationships, career and income, property, retirement and more.';
+  const DESC = 'Every article from Vanessa Stoykov on money mindset, investing, inheritance, relationships, career and income, property, retirement and more.';
   const URL = 'https://vanessastoykov.com.au/articles';
   let h = head
     .replace(/<title>[^<]*<\/title>/, `<title>${TITLE}</title>`)
