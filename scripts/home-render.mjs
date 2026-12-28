@@ -1,11 +1,8 @@
 // scripts/home-render.mjs
 //
-// Builds the editorial blocks of the home page (top stories, latest
-// articles, Editor's Picks and the topic sections) from the article list
-// and Vanessa's picks. Pure functions with no Node or browser APIs, so the
-// same code runs in scripts/homepage.mjs (when the site is committed) and in
-// netlify/edge-functions/home-picks.js (when she changes her picks in the
-// editor at /editor/).
+// Builds the editorial blocks of the home page from the article list.
+// Only Latest articles is on the page now; the top stories, Editor's Picks
+// and topic-section renderers are kept in case Vanessa wants them back.
 
 export const TOPIC_PAGES = {
   'Money Mindset': 'Topic-MoneyMindset.dc.html',
@@ -37,10 +34,10 @@ export function arrange(articles, picks) {
   const take = (u) => { const a = byUrl.get(u); if (!a || used.has(u)) return null; used.add(u); return a; };
   const fill = (list, n) => { for (const a of articles) { if (list.length >= n) break; if (!used.has(a.u)) { used.add(a.u); list.push(a); } } return list; };
 
-  const lead = take(picks?.lead) || fill([], 1)[0];
-  const featured = (picks?.featured || []).map(take).filter(Boolean).slice(0, 4);
+  // Top stories are not on the page at the moment, so nothing is reserved for them.
+  const lead = null;
+  const featured = [];
   const chosenPicks = []; // Editor's Picks are not on the page at the moment
-  fill(featured, 4);
   const latest = fill([], LATEST_COUNT);
   const sections = Object.keys(TOPIC_PAGES).map((topic) => {
     const list = [];
@@ -119,7 +116,7 @@ export function renderEpisodes(episodes) {
 // kept for later but not currently shown), keyed by the marker name used in Homepage.dc.html.
 export function renderAll(articles, picks) {
   const r = arrange(articles, picks);
-  return { top: renderTop(r), latest: renderLatest(r) };
+  return { latest: renderLatest(r) };
 }
 
 // Replaces <!-- home:NAME:start --> … <!-- home:NAME:end --> in an HTML string.

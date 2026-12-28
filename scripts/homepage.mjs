@@ -1,10 +1,8 @@
 // scripts/homepage.mjs
 //
 // Builds the editorial home page from the published articles:
-//   - assets/home/articles.json  (every article, newest first; used by the
-//     editor page and the edge function)
-//   - the Top stories, Latest articles, Editor's Picks and topic blocks in
-//     Homepage.dc.html, using data/home-picks.json as the default picks
+//   - assets/home/articles.json  (every article, newest first)
+//   - the Latest articles block in Homepage.dc.html
 //   - the latest three Money Dilemmas episodes under the Money Dilemmas block
 //
 // Run it whenever an article or episode is published, renamed or removed
@@ -14,8 +12,7 @@
 //   node scripts/homepage.mjs          # rewrite
 //   node scripts/homepage.mjs --check  # exit 1 if anything is out of date
 //
-// site-guard runs the --check. Vanessa's live picks from /editor/ are applied
-// on top of this by netlify/edge-functions/home-picks.js.
+// site-guard runs the --check.
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderAll, renderEpisodes, inject } from './home-render.mjs';
@@ -58,8 +55,7 @@ export function episodes() {
 export function build() {
   const list = articles();
   const missing = list.filter((a) => !fs.existsSync(path.join(ROOT, a.i))).map((a) => a.i);
-  const picks = JSON.parse(read('data/home-picks.json'));
-  const blocks = { ...renderAll(list, picks), episodes: renderEpisodes(episodes()) };
+  const blocks = { ...renderAll(list, {}), episodes: renderEpisodes(episodes()) };
   return { list, missing, html: inject(read(HOME), blocks), data: JSON.stringify(list) + '\n' };
 }
 
@@ -76,5 +72,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   fs.mkdirSync(path.join(ROOT, 'assets/home'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, DATA), data);
   fs.writeFileSync(path.join(ROOT, HOME), html);
-  console.log(`home page: ${list.length} articles; lead ${JSON.parse(read('data/home-picks.json')).lead}`);
+  console.log(`home page: ${list.length} articles`);
 }

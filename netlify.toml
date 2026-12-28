@@ -348,10 +348,3 @@
   for = "/assets/money-dilemmas/guides/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
-
-# Home page editor (Vanessa only): keep it out of search results.
-[[headers]]
-  for = "/editor/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    Cache-Control = "no-store"
