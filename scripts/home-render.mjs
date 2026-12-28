@@ -115,10 +115,10 @@ export function renderEpisodes(episodes) {
     </div>`;
 }
 
-// The four pick-dependent blocks, keyed by the marker name used in Homepage.dc.html.
+// The pick-dependent blocks (renderSections is kept for later but not on the page), keyed by the marker name used in Homepage.dc.html.
 export function renderAll(articles, picks) {
   const r = arrange(articles, picks);
-  return { top: renderTop(r), latest: renderLatest(r), picks: renderPicks(r), sections: renderSections(r) };
+  return { top: renderTop(r), latest: renderLatest(r), picks: renderPicks(r) };
 }
 
 // Replaces <!-- home:NAME:start --> … <!-- home:NAME:end --> in an HTML string.
