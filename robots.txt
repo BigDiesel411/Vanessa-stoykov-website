@@ -1,6 +1,7 @@
 # Search engines and AI search tools may crawl and cite this site.
 User-agent: *
 Allow: /
+Disallow: /editor/
 
 # AI model training crawlers are not permitted. These opt-outs do not affect
 # Google Search, Google AI Overviews or Bing; they stop content being used to

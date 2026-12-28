@@ -1,0 +1,16 @@
+{
+  "_note": "Default home page picks. Vanessa changes these at /editor/ (saved online, no code needed); this file is only the fallback. Paths are article files, e.g. investing/what-is-an-etf.html",
+  "lead": "investing/buying-shares-instead-of-products.html",
+  "featured": [
+    "moneymindset/what-if-today-was-the-day-you-wished-you-could-get-back.html",
+    "moneymindset/alls-fair-kim-kardashian-financial-armour.html",
+    "careerincome/money-conversations-before-maternity-leave.html",
+    "investing/vale-warren-buffett.html"
+  ],
+  "picks": [
+    "moneymindset/resilience-is-the-new-black.html",
+    "ageingparents/inheritance-is-not-a-financial-plan.html",
+    "relationships/money-conversation-couples-should-have.html",
+    "moneymindset/stop-saying-im-bad-with-money.html"
+  ]
+}
