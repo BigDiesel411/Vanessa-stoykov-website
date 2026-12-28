@@ -93,8 +93,7 @@ export function articlesPage(list) {
   }).join('\n      ');
   const main = `<main>
   <section style="max-width:900px;margin:0 auto;padding:48px 24px 72px;">
-    <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.14em;color:#A8325E;">ALL ARTICLES</p>
-    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,60px);line-height:1;color:#001E60;margin:0 0 12px;font-weight:400;">Every story, newest first</h1>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,60px);line-height:1;color:#001E60;margin:0 0 12px;font-weight:400;">All articles</h1>
     <p style="font-size:16px;line-height:1.6;color:#33456f;margin:0 0 24px;">${list.length} articles on the money decisions that shape our lives. Choose a topic to narrow the list.</p>
     <div id="topic-filter" role="group" aria-label="Filter by topic" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;">
       <button type="button" data-t="" aria-pressed="true" style="${chip}background:#001E60;color:#FFFFFF;">All</button>
