@@ -12,3 +12,10 @@ Re-run after changing a page's copy:
     python3 scripts/prerender/inject.py
 
 The campaign strip (`data-ww-campaign`) is left out because it changes by date.
+
+# Instant first paint
+
+`first-paint.py` saves a finished, styled copy of the top of each page into `<div id="dc-first-paint">` so visitors see it as soon as the HTML arrives, instead of a white screen while React loads. The copy is removed once the real page has drawn underneath. Re-run it after changing a page (site-guard warns when a copy is out of date), and after `inject.py`:
+
+    python3 -m http.server 8765 &
+    python3 scripts/prerender/first-paint.py            # or name the pages
