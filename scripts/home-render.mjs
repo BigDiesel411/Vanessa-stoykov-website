@@ -74,6 +74,9 @@ export function renderLatest({ latest }) {
   return `<section class="hm-latest" id="latest" aria-label="Latest articles" style="scroll-margin-top:24px;">
   <div class="hm-wrap">
     <div class="hm-head"><h2 class="hm-h2">Latest articles</h2><span class="hm-head-links"><a class="hm-more" href="#newsletter">Get new articles by email</a><a class="hm-more" href="/articles.html">View all articles →</a></span></div>
+    <nav class="hm-topics" aria-label="Browse by topic">
+      ${Object.entries(TOPIC_PAGES).map(([t, href]) => `<a href="/${esc(href)}">${esc(t)}</a>`).join('')}
+    </nav>
     <div class="hm-grid">
       ${latest.map((a) => `<a class="hm-card" href="/${esc(a.u)}"><span class="hm-card-img">${img(a)}</span><span class="hm-card-body">${label(a)}<span class="hm-card-title">${esc(a.t)}</span>${byline(a)}</span></a>`).join('\n      ')}
     </div>
