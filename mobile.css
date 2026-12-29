@@ -98,6 +98,8 @@ img, iframe, video { max-width: 100%; }
   letter-spacing: 0.06em;
   text-decoration: none;
 }
+.vs-drawer-subscribe { background: #F09491; color: #001E60; }
+.vs-drawer-subscribe + .vs-drawer-cta { margin-top: 12px; }
 
 @media (max-width: 1024px) {
   #vs-burger { display: flex; }

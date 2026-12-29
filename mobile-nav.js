@@ -54,6 +54,15 @@
       }
     }
 
+    // Subscribe gets its own pink button above the CTA, as on the home page
+    var sub = null;
+    for (var j = items.length - 1; j >= 0; j--) {
+      if (items[j].type === 'link' && /^subscribe$/i.test(items[j].label)) {
+        sub = items.splice(j, 1)[0];
+        break;
+      }
+    }
+
     // ---- burger (mounted on body so React re-renders can't strip it) ----
     var burger = document.getElementById('vs-burger');
     if (!burger) {
@@ -86,6 +95,7 @@
       }
     });
 
+    if (sub) html += '<a class="vs-drawer-cta vs-drawer-subscribe" href="' + sub.href + '">SUBSCRIBE TO THE NEWSLETTER</a>';
     if (cta) html += '<a class="vs-drawer-cta" href="' + cta.href + '">' + cta.label.toUpperCase() + '</a>';
     html += '</div>';
     drawer.innerHTML = html;

@@ -64,8 +64,9 @@ const escH = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').repla
 export function articlesPage(list) {
   let s = read(TEMPLATE);
   const head = s.slice(0, s.indexOf('<body>'));
-  const header = s.slice(s.indexOf('<body>'), s.indexOf('<main>'));
-  const footer = s.slice(s.indexOf('</main>') + 7);
+  // The All articles page has no form of its own, so Subscribe goes to the home page's.
+  const header = s.slice(s.indexOf('<body>'), s.indexOf('<main>')).replaceAll('href="#newsletter"', 'href="../Homepage.dc.html#newsletter"');
+  const footer = s.slice(s.indexOf('</main>') + 7).replaceAll('href="#newsletter"', 'href="../Homepage.dc.html#newsletter"');
   const TITLE = 'All Articles | Vanessa Stoykov';
   const DESC = 'Every article from Vanessa Stoykov on money mindset, investing, inheritance, relationships, career and income, property, retirement and more.';
   const URL = 'https://vanessastoykov.com.au/articles';
