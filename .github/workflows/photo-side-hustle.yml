@@ -1,0 +1,26 @@
+name: Side hustle photo (one-off)
+# Runs only on the photo-side-hustle branch. Commits one image there for review.
+on:
+  push:
+    branches: [photo-side-hustle]
+    paths: ['scripts/photo-edits/**', '.github/workflows/photo-side-hustle.yml']
+permissions:
+  contents: write
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Create photo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/photo-edits/side-hustle.mjs
+      - name: Commit result to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add needs-review/photo-edits
+          git commit -m "Side hustle photo for review [skip ci]"
+          git push
