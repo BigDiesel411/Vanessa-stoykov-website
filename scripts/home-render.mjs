@@ -77,6 +77,7 @@ export function renderLatest({ latest }) {
     <div class="hm-grid">
       ${latest.map((a) => `<a class="hm-card" href="/${esc(a.u)}"><span class="hm-card-img">${img(a)}</span><span class="hm-card-body">${label(a)}<span class="hm-card-title">${esc(a.t)}</span>${byline(a)}</span></a>`).join('\n      ')}
     </div>
+    <button type="button" class="hm-loadmore" data-loadmore="1">Load more articles</button>
   </div>
 </section>`;
 }
