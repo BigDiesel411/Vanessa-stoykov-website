@@ -49,7 +49,10 @@ export function episodes() {
     const s = read(f);
     const n = Number(f.match(/^MD-Episode-(\d+)/)[1]);
     const t = unesc(s.match(/<title>([^<|]*)/)[1].trim());
-    const i = s.match(/og:image" content="https:\/\/vanessastoykov\.com\.au\/([^"]+)"/)[1];
+    const full = s.match(/og:image" content="https:\/\/vanessastoykov\.com\.au\/([^"]+)"/)[1];
+    // Use the small card version (<name>-card.webp) when there is one.
+    const small = full.replace(/\.\w+$/, '-card.webp');
+    const i = fs.existsSync(path.join(ROOT, small)) ? small : full;
     const x = clip(unesc(s.match(/og:description" content="([^"]*)"/)[1]), 110);
     return { n, u: f, t, i, x };
   }).sort((a, b) => b.n - a.n).slice(0, 3);

@@ -1840,10 +1840,15 @@
     if (w.React && w.ReactDOM) return Promise.resolve();
     const react = cdnScriptFor(REACT_URL, REACT_SRI);
     const reactDom = cdnScriptFor(REACT_DOM_URL, REACT_DOM_SRI);
+    // Serve React from this site first (one less outside connection before the
+    // page can show); fall back to the CDN if the local copy can't load.
     return Promise.all([
+      loadScript("/vendor/react-18.3.1.min.js"),
+      loadScript("/vendor/react-dom-18.3.1.min.js")
+    ]).catch(() => Promise.all([
       loadScript(react.src, react.integrity),
       loadScript(reactDom.src, reactDom.integrity)
-    ]).then(() => void 0);
+    ])).then(() => void 0);
   }
   function init() {
     const runtime = createRuntime(document);

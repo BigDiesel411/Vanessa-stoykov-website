@@ -348,3 +348,10 @@
   for = "/assets/money-dilemmas/guides/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# React, served from this site. The version is in the file name, so browsers
+# can keep it for good; a new version means a new file name.
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
