@@ -1,7 +1,7 @@
 (function () {
   var ACTION = 'https://vanessastoykov.us18.list-manage.com/subscribe/post?u=5bafccece958e5ca2514b2ee2&id=0681d8d525';
   var HONEYPOT = 'b_5bafccece958e5ca2514b2ee2_0681d8d525';
-  var SUCCESS = "You're in! I'm so glad you're here. Courageous conversations about money are coming your way \u2014 I can't wait to share them with you. \u2014 Vanessa x";
+  var SUCCESS = "You're in! I'm so glad you're here. Courageous conversations about money are coming your way, and I can't wait to share them with you.\nVanessa x";
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   // Topic pages only — the Homepage, About and Guides forms send no TOPIC.
@@ -86,7 +86,7 @@
     });
     var msg = document.createElement('p');
     msg.setAttribute('data-vs-nl-success', '1');
-    msg.style.cssText = 'font-size:17px;line-height:1.7;color:#001E60;font-weight:600;margin:0 auto;max-width:520px;';
+    msg.style.cssText = 'font-size:17px;line-height:1.7;color:#001E60;font-weight:600;margin:0 auto;max-width:520px;white-space:pre-line;';
     msg.textContent = SUCCESS;
     panel.appendChild(msg);
   }
