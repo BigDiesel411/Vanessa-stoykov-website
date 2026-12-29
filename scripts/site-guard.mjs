@@ -332,6 +332,19 @@ for (const relPath of FORMSPREE_FILES) {
     fails.push('Homepage.dc.html — editorial blocks are out of date. Run: node scripts/homepage.mjs (then re-run the prerender for Homepage.dc.html)');
 }
 
+// 8. Instant first-paint copies match their page (see scripts/prerender/README.md)
+{
+  const { createHash } = await import('node:crypto');
+  for (const f of scannableFiles) {
+    const s = readText(f);
+    const m = s.match(/<div id="dc-first-paint" data-src="(\w+)"/);
+    if (!m) continue;
+    const x = s.slice(s.indexOf('<x-dc>')).replace(/<!-- home:(\w+):start -->[\s\S]*?<!-- home:\1:end -->/g, '');
+    if (createHash('sha256').update(x).digest('hex').slice(0, 12) !== m[1])
+      warns.push(`${rel(f)} — page changed since its instant first-paint copy was made. Run: python3 scripts/prerender/first-paint.py ${rel(f)}`);
+  }
+}
+
 // ---- report ----
 if (warns.length) {
   console.log(`WARNINGS (${warns.length}, not blocking):`);
